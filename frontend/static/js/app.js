@@ -358,10 +358,11 @@
     if (typeof Chart === "undefined") return;
 
     const labels = ["Critical", "High", "Moderate", "Low"];
-    const colors = ["#dc2626", "#ea580c", "#eab308", "#16a34a"];
+    const colors = ["#c81e1e", "#c24e0c", "#946c04", "#166534"];
     const counts = labels.map((l) => priorityDist?.[l] || 0);
+    const monoFont = { family: "'IBM Plex Mono', Consolas, monospace", size: 11 };
 
-    // Chart 1: Doughnut distribution
+    // Chart 1: Minimal architectural doughnut
     const ctx1 = $("chart-priority-dist").getContext("2d");
     if (state.charts.priorityDist) state.charts.priorityDist.destroy();
     state.charts.priorityDist = new Chart(ctx1, {
@@ -372,26 +373,26 @@
           {
             data: counts,
             backgroundColor: colors,
-            borderColor: "#ffffff",
-            borderWidth: 3,
-            hoverOffset: 6,
+            borderColor: "#eceeef",
+            borderWidth: 2,
+            hoverOffset: 4,
           },
         ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: "62%",
+        cutout: "66%",
         plugins: {
           legend: {
             position: "bottom",
-            labels: { padding: 16, usePointStyle: true, font: { weight: "600" } },
+            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#141517", font: monoFont },
           },
         },
       },
     });
 
-    // Chart 2: Stacked bar by status
+    // Chart 2: Sharp architectural stacked bar by status
     const ctx2 = $("chart-status-priority").getContext("2d");
     if (state.charts.statusByPriority) state.charts.statusByPriority.destroy();
     state.charts.statusByPriority = new Chart(ctx2, {
@@ -402,20 +403,20 @@
           {
             label: "Waiting",
             data: labels.map((l) => statusByPriority?.[l]?.Waiting || 0),
-            backgroundColor: "#0284c7",
-            borderRadius: 6,
+            backgroundColor: "#1e3af5",
+            borderRadius: 0,
           },
           {
             label: "Under Treatment",
             data: labels.map((l) => statusByPriority?.[l]?.["Under Treatment"] || 0),
-            backgroundColor: "#f59e0b",
-            borderRadius: 6,
+            backgroundColor: "#c24e0c",
+            borderRadius: 0,
           },
           {
             label: "Attended",
             data: labels.map((l) => statusByPriority?.[l]?.Attended || 0),
-            backgroundColor: "#0d9488",
-            borderRadius: 6,
+            backgroundColor: "#141517",
+            borderRadius: 0,
           },
         ],
       },
@@ -423,13 +424,13 @@
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          x: { stacked: true, grid: { display: false } },
-          y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } },
+          x: { stacked: true, grid: { display: false }, ticks: { color: "#141517", font: monoFont } },
+          y: { stacked: true, beginAtZero: true, grid: { color: "#c9cdd1" }, ticks: { precision: 0, color: "#555a60", font: monoFont } },
         },
         plugins: {
           legend: {
             position: "bottom",
-            labels: { padding: 14, usePointStyle: true, font: { weight: "600" } },
+            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#141517", font: monoFont },
           },
         },
       },
@@ -971,11 +972,12 @@
     $("ml-metric-size").textContent = m.dataset_size.toLocaleString();
     $("ml-metric-trained").textContent = `Trained: ${m.trained_at}`;
 
-    // Feature importance horizontal bar chart
+    // Feature importance horizontal bar chart (sharp monochrome ink)
     if (typeof Chart !== "undefined") {
       const ctx = $("chart-feature-importance").getContext("2d");
       if (state.charts.featureImportance) state.charts.featureImportance.destroy();
       const features = m.feature_importances || [];
+      const monoFont = { family: "'IBM Plex Mono', Consolas, monospace", size: 10.5 };
       state.charts.featureImportance = new Chart(ctx, {
         type: "bar",
         data: {
@@ -984,8 +986,8 @@
             {
               label: "Importance (%)",
               data: features.map((f) => f.importance),
-              backgroundColor: "#0284c7",
-              borderRadius: 6,
+              backgroundColor: "#141517",
+              borderRadius: 0,
             },
           ],
         },
@@ -994,8 +996,8 @@
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            x: { beginAtZero: true, title: { display: true, text: "Relative Feature Importance (%)" } },
-            y: { grid: { display: false } },
+            x: { beginAtZero: true, grid: { color: "#c9cdd1" }, ticks: { color: "#555a60", font: monoFont }, title: { display: true, text: "IMPORTANCE (%)", color: "#141517", font: monoFont } },
+            y: { grid: { display: false }, ticks: { color: "#141517", font: monoFont } },
           },
           plugins: { legend: { display: false } },
         },
@@ -1088,6 +1090,7 @@
         const ctx = $("chart-ml-probs").getContext("2d");
         if (state.charts.mlProbs) state.charts.mlProbs.destroy();
         const labels = ["Critical", "High", "Moderate", "Low"];
+        const monoFont = { family: "'IBM Plex Mono', Consolas, monospace", size: 10.5 };
         state.charts.mlProbs = new Chart(ctx, {
           type: "bar",
           data: {
@@ -1096,8 +1099,8 @@
               {
                 label: "Probability (%)",
                 data: labels.map((l) => pred.probabilities[l] || 0),
-                backgroundColor: ["#dc2626", "#ea580c", "#eab308", "#16a34a"],
-                borderRadius: 8,
+                backgroundColor: ["#c81e1e", "#c24e0c", "#946c04", "#166534"],
+                borderRadius: 0,
               },
             ],
           },
@@ -1105,8 +1108,8 @@
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-              y: { beginAtZero: true, max: 100, ticks: { callback: (v) => `${v}%` } },
-              x: { grid: { display: false } },
+              y: { beginAtZero: true, max: 100, grid: { color: "#c9cdd1" }, ticks: { callback: (v) => `${v}%`, color: "#555a60", font: monoFont } },
+              x: { grid: { display: false }, ticks: { color: "#141517", font: monoFont } },
             },
             plugins: { legend: { display: false } },
           },
@@ -1208,7 +1211,9 @@
 
     $("toggle-password-btn").addEventListener("click", () => {
       const input = $("login-password");
-      input.type = input.type === "password" ? "text" : "password";
+      const showing = input.type === "password";
+      input.type = showing ? "text" : "password";
+      $("toggle-password-btn").textContent = showing ? "HIDE" : "SHOW";
     });
 
     document.querySelectorAll(".cred-chip").forEach((chip) => {
@@ -1250,7 +1255,7 @@
     $("topbar-register-btn").addEventListener("click", () => navigateTo("register"));
     $("sound-toggle-btn").addEventListener("click", () => {
       state.soundEnabled = !state.soundEnabled;
-      $("sound-toggle-label").textContent = state.soundEnabled ? "Alerts: ON" : "Alerts: OFF";
+      $("sound-toggle-label").textContent = state.soundEnabled ? "ALERTS: ON" : "ALERTS: OFF";
     });
 
     $("global-search-input").addEventListener("keydown", (e) => {

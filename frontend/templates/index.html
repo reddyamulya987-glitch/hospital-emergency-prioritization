@@ -3,138 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediQueue AI — Intelligent Hospital Emergency Patient Prioritization System</title>
+  <title>MEDIQUEUE.AI — Intelligent Hospital Emergency Patient Prioritization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
   <script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
 </head>
 <body>
 
   <!-- ===================================================================== -->
-  <!-- PAGE 1: HOSPITAL ADMINISTRATOR LOGIN PAGE                             -->
+  <!-- PAGE 1: MINIMAL EDITORIAL BIOTECH LOGIN PAGE                          -->
   <!-- ===================================================================== -->
   <section id="login-view" class="login-view">
-    <div class="login-split">
-      <!-- Left Healthcare Hero Panel -->
-      <div class="login-hero">
-        <div class="login-brand">
-          <div class="brand-icon-lg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <span class="brand-eyebrow">Academic Case Study Prototype</span>
-            <h1>MediQueue AI</h1>
-          </div>
+    <div class="login-frame">
+      <!-- Top Architectural Utility Bar -->
+      <div class="editorial-meta-bar">
+        <div class="meta-col">
+          <span class="meta-label">PROGRAM</span>
+          <span class="meta-status">Status: <span class="cobalt-tag">(Lead Op)</span></span>
         </div>
-
-        <h2 class="hero-headline">Intelligent Hospital Emergency Patient Prioritization System</h2>
-        <p class="hero-subtext">
-          Simulated clinical triage workflow powered by a <strong>Scikit-learn Machine Learning</strong>
-          severity classifier and a <strong>Min-Heap Priority Queue</strong> data structure so critical
-          patients are always attended to first.
-        </p>
-
-        <!-- Decorative Animated ECG Pulse Line -->
-        <div class="ecg-card" aria-hidden="true">
-          <div class="ecg-header">
-            <span class="pulse-dot"></span>
-            <span>Simulated Triage Telemetry Active</span>
-            <span class="ecg-tag">ML + Priority Queue</span>
-          </div>
-          <svg class="ecg-svg" viewBox="0 0 420 70" preserveAspectRatio="none">
-            <path class="ecg-path" d="M0,38 L65,38 L82,38 L92,26 L104,52 L116,10 L130,60 L142,38 L175,38 L225,38 L235,28 L247,50 L259,12 L272,58 L284,38 L340,38 L352,27 L363,48 L374,16 L387,54 L398,38 L420,38" />
-          </svg>
-        </div>
-
-        <div class="hero-features">
-          <div class="hero-feature-item">
-            <span class="feature-dot dot-teal"></span>
-            <div>
-              <strong>Scikit-learn Classification</strong>
-              <p>Predicts Critical, High, Moderate, or Low severity with confidence scores.</p>
-            </div>
-          </div>
-          <div class="hero-feature-item">
-            <span class="feature-dot dot-blue"></span>
-            <div>
-              <strong>Min-Heap Priority Queue</strong>
-              <p>Orders patients by severity rank with FIFO arrival-time tie-breaking.</p>
-            </div>
-          </div>
-          <div class="hero-feature-item">
-            <span class="feature-dot dot-sky"></span>
-            <div>
-              <strong>SQLite &amp; Live Analytics</strong>
-              <p>Persistent patient records, audit history, CSV export, and Chart.js insights.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="login-disclaimer">
-          <strong>Important Academic Disclaimer:</strong> This system is an educational simulation prototype
-          trained on synthetic data. It must <strong>not</strong> be used for real-world medical triage,
-          diagnosis, or treatment decisions.
-        </div>
+        <h1 class="editorial-display-title">EMERGENCY PATIENT TRIAGE</h1>
       </div>
 
-      <!-- Right Login Form Panel -->
-      <div class="login-form-panel">
-        <div class="login-card">
-          <div class="login-card-header">
-            <span class="pill-badge pill-teal">Hospital Portal</span>
-            <h3>Administrator Sign In</h3>
-            <p>Sign in to manage emergency triage, register simulated patients, and monitor the Priority Queue.</p>
+      <!-- Signature Registration Hairline with End-Caps -->
+      <div class="reg-rule" aria-hidden="true"></div>
+
+      <!-- Main Editorial 3-Column Composition -->
+      <div class="login-editorial-grid">
+        <!-- Left Technical Column -->
+        <div class="login-tech-col">
+          <div class="tech-block">
+            <div class="tech-kicker">TRIAGE THROUGH<br />MACHINE LEARNING.</div>
+            <div class="tech-copy">
+              <span class="dash-marker">—</span>
+              <p>
+                MediQueue AI evaluates simulated vital signs using a Scikit-learn
+                Random Forest classifier and organizes arrivals inside a Min-Heap
+                Priority Queue so critical patients are attended to first.
+              </p>
+            </div>
           </div>
 
-          <form id="login-form" class="auth-form" novalidate>
-            <div class="form-group">
-              <label for="login-username">Username</label>
-              <div class="input-with-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-                <input type="text" id="login-username" name="username" placeholder="Enter administrator username" autocomplete="username" required />
-              </div>
+          <div class="tech-diagram-stack" aria-hidden="true">
+            <div class="tech-slice-caption">
+              <span class="index-num">01</span>
+              <span>Simulated Vitals &amp; Symptom Encoding</span>
+            </div>
+            <div class="tech-slice-caption">
+              <span class="index-num">02</span>
+              <span>Scikit-learn Severity Classification</span>
+            </div>
+            <div class="tech-slice-caption">
+              <span class="index-num">03</span>
+              <span>Min-Heap Priority Queue (FIFO Tie-Break)</span>
+            </div>
+          </div>
+
+          <div class="login-disclaimer">
+            <span class="disclaimer-tag">[ACADEMIC SIMULATION ONLY]</span>
+            Synthetic educational dataset. Not for real-world medical triage, diagnosis, or clinical decisions.
+          </div>
+        </div>
+
+        <!-- Center Sculptural Heart + Wireframe Schematic -->
+        <div class="login-visual-col">
+          <div class="sculpt-stage">
+            <img
+              src="{{ url_for('static', filename='img/biotech-heart.jpg') }}"
+              alt="Minimal matte architectural anatomical heart sculpture"
+              class="sculpt-heart-img"
+            />
+            <!-- Minimal Wireframe Slice Overlay Accent -->
+            <svg class="slice-wireframe" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <polygon points="18,46 124,20 156,128 50,154" stroke="#222529" stroke-width="0.9" fill="rgba(230,232,234,0.22)" />
+              <ellipse cx="87" cy="87" rx="34" ry="26" transform="rotate(-14 87 87)" stroke="#222529" stroke-width="0.9" stroke-dasharray="4 3" />
+              <text x="26" y="59" fill="#141517" font-family="IBM Plex Mono, monospace" font-size="9">01</text>
+              <line x1="124" y1="20" x2="124" y2="2" stroke="#141517" stroke-width="1" />
+              <rect x="121" y="0" width="6" height="4" fill="#141517" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Minimal Administrator Auth Panel -->
+        <div class="login-form-col">
+          <div class="auth-panel">
+            <div class="auth-panel-head">
+              <span class="meta-label">ACCESS // 00</span>
+              <h3>ADMINISTRATOR SIGN IN</h3>
+              <p>Authenticate to open the live triage dashboard and priority queue.</p>
             </div>
 
-            <div class="form-group">
-              <label for="login-password">Password</label>
-              <div class="input-with-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="11" width="18" height="11" rx="2"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-                <input type="password" id="login-password" name="password" placeholder="Enter password" autocomplete="current-password" required />
-                <button type="button" id="toggle-password-btn" class="icon-btn-inline" title="Show/hide password" aria-label="Toggle password visibility">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                    <circle cx="12" cy="12" r="3"/>
-                  </svg>
+            <form id="login-form" class="auth-form" novalidate>
+              <div class="form-group">
+                <label for="login-username">USERNAME</label>
+                <div class="input-with-icon">
+                  <input type="text" id="login-username" name="username" placeholder="admin" autocomplete="username" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">PASSWORD</label>
+                <div class="input-with-icon">
+                  <input type="password" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+                  <button type="button" id="toggle-password-btn" class="icon-btn-inline" title="Show/hide password" aria-label="Toggle password visibility">
+                    SHOW
+                  </button>
+                </div>
+              </div>
+
+              <div id="login-error" class="form-error hidden" role="alert"></div>
+
+              <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block btn-lg">
+                ENTER TRIAGE SYSTEM &rarr;
+              </button>
+            </form>
+
+            <div class="demo-credentials-box">
+              <div class="demo-cred-title">DEMO CREDENTIALS (CLICK TO FILL)</div>
+              <div class="demo-cred-buttons">
+                <button type="button" class="cred-chip" data-user="admin" data-pass="admin123">
+                  <span>01 / ADMIN</span>
+                  <code>admin · admin123</code>
+                </button>
+                <button type="button" class="cred-chip" data-user="triage" data-pass="hospital2026">
+                  <span>02 / DOCTOR</span>
+                  <code>triage · hospital2026</code>
                 </button>
               </div>
             </div>
-
-            <div id="login-error" class="form-error hidden" role="alert"></div>
-
-            <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block btn-lg">
-              Sign In to Emergency Portal
-            </button>
-          </form>
-
-          <div class="demo-credentials-box">
-            <div class="demo-cred-title">Demo Presentation Accounts (Click to Autofill)</div>
-            <div class="demo-cred-buttons">
-              <button type="button" class="cred-chip" data-user="admin" data-pass="admin123">
-                <strong>Admin:</strong> admin / admin123
-              </button>
-              <button type="button" class="cred-chip" data-user="triage" data-pass="hospital2026">
-                <strong>Doctor:</strong> triage / hospital2026
-              </button>
-            </div>
           </div>
         </div>
+      </div>
+
+      <!-- Bottom Architectural Registration Footer -->
+      <div class="reg-rule" aria-hidden="true"></div>
+      <div class="editorial-footer-bar">
+        <span>\x\</span>
+        <span>Status: <span class="cobalt-tag">(Academic Sim)</span></span>
+        <span>MEDIQUEUE.AI // INTELLIGENT HOSPITAL PRIORITIZATION</span>
+        <span>\x\</span>
       </div>
     </div>
   </section>
@@ -143,78 +151,68 @@
   <!-- AUTHENTICATED APPLICATION SHELL (PAGES 2 - 6)                         -->
   <!-- ===================================================================== -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- Persistent Academic Simulation Disclaimer Ribbon -->
+    <!-- Minimal Academic Simulation Strip -->
     <div class="disclaimer-ribbon" role="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-      </svg>
-      <span>
-        <strong>Academic Simulation Prototype Only:</strong> Uses synthetic health parameters and an educational ML model. Do <strong>NOT</strong> use for real-world medical triage or clinical treatment decisions.
-      </span>
+      <span>\x\</span>
+      <span>ACADEMIC SIMULATION PROTOTYPE ONLY — SYNTHETIC DATA &amp; EDUCATIONAL ML MODEL — NOT FOR REAL CLINICAL TRIAGE</span>
+      <span class="cobalt-tag">(Sim Mode)</span>
     </div>
 
     <div class="shell-body">
-      <!-- Mobile Sidebar Overlay -->
       <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
 
-      <!-- Sidebar Navigation -->
+      <!-- Minimal Architectural Sidebar -->
       <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
           <div class="brand-mark">
-            <div class="brand-icon-sm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <div class="brand-name">MediQueue AI</div>
-              <div class="brand-sub">Emergency Triage Sim</div>
-            </div>
+            <span class="meta-label">PROGRAM</span>
+            <div class="brand-name">MEDIQUEUE.AI</div>
+            <div class="brand-sub">Status: <span class="cobalt-tag">(Lead Op)</span></div>
           </div>
           <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close navigation">&times;</button>
         </div>
 
         <nav class="sidebar-nav" aria-label="Main Navigation">
-          <div class="nav-section-label">Core Pages</div>
+          <div class="nav-section-label">MODULES</div>
           <button type="button" class="nav-item active" data-page="dashboard">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span class="nav-idx">01</span>
             <span>Dashboard</span>
           </button>
 
           <button type="button" class="nav-item" data-page="register">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            <span class="nav-idx">02</span>
             <span>Register Patient</span>
           </button>
 
           <button type="button" class="nav-item" data-page="queue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span class="nav-idx">03</span>
             <span>Priority Queue</span>
             <span id="nav-waiting-badge" class="nav-badge">0</span>
           </button>
 
           <button type="button" class="nav-item" data-page="details">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="nav-idx">04</span>
             <span>Patient Details</span>
           </button>
 
           <button type="button" class="nav-item" data-page="ml">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span class="nav-idx">05</span>
             <span>ML Prediction</span>
           </button>
 
-          <div class="nav-section-label">Data &amp; Tools</div>
+          <div class="nav-section-label">DATA UTILITIES</div>
           <button type="button" id="sidebar-export-csv" class="nav-item nav-action">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="nav-idx">&darr;</span>
             <span>Export CSV</span>
           </button>
 
           <button type="button" id="sidebar-seed-demo" class="nav-item nav-action">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span class="nav-idx">+</span>
             <span>Load Demo Data</span>
           </button>
 
           <button type="button" id="sidebar-clear-demo" class="nav-item nav-action nav-danger">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span class="nav-idx">&times;</span>
             <span>Clear Demo Data</span>
           </button>
         </nav>
@@ -227,45 +225,36 @@
               <div id="admin-role" class="admin-role">Emergency Triage</div>
             </div>
           </div>
-          <button type="button" id="logout-btn" class="btn btn-outline btn-sm btn-block">Sign Out</button>
+          <button type="button" id="logout-btn" class="btn btn-outline btn-sm btn-block">SIGN OUT</button>
         </div>
       </aside>
 
       <!-- Main Workspace -->
       <div class="main-wrapper">
-        <!-- Top Header Bar -->
+        <!-- Minimal Editorial Topbar -->
         <header class="topbar">
           <div class="topbar-left">
-            <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
-                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-              </svg>
-            </button>
+            <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">&#9776;</button>
             <div>
-              <h1 id="topbar-title" class="topbar-title">Emergency Triage Dashboard</h1>
+              <h1 id="topbar-title" class="topbar-title">EMERGENCY TRIAGE DASHBOARD</h1>
               <p id="topbar-subtitle" class="topbar-subtitle">Real-time simulated severity analytics &amp; priority queue monitoring</p>
             </div>
           </div>
 
           <div class="topbar-right">
             <div class="global-search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              </svg>
-              <input type="search" id="global-search-input" placeholder="Search patient name or ID..." />
+              <input type="search" id="global-search-input" placeholder="Search name or ID..." />
             </div>
-            <button type="button" id="sound-toggle-btn" class="btn btn-ghost btn-sm" title="Toggle critical emergency alert sound">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
-              </svg>
-              <span id="sound-toggle-label">Alerts: ON</span>
+            <button type="button" id="sound-toggle-btn" class="btn btn-outline btn-sm" title="Toggle critical emergency alert sound">
+              <span id="sound-toggle-label">ALERTS: ON</span>
             </button>
             <button type="button" id="topbar-register-btn" class="btn btn-primary btn-sm">
-              + Register Patient
+              + REGISTER PATIENT
             </button>
           </div>
         </header>
+
+        <div class="workspace-rule-wrap"><div class="reg-rule" aria-hidden="true"></div></div>
 
         <!-- Dynamic Critical Patient Emergency Alert Banner -->
         <div id="critical-alert-banner" class="critical-alert-banner hidden" role="alert">
@@ -273,14 +262,14 @@
             <span class="critical-beacon"></span>
             <div>
               <div class="critical-alert-title">
-                EMERGENCY ALERT: <span id="critical-alert-count">0</span> Critical Patient(s) Require Immediate Attention
+                CRITICAL ALERT // <span id="critical-alert-count">0</span> PATIENT(S) REQUIRE IMMEDIATE ATTENTION
               </div>
               <div id="critical-alert-summary" class="critical-alert-summary"></div>
             </div>
           </div>
           <div class="critical-alert-actions">
-            <button type="button" id="critical-alert-inspect-btn" class="btn btn-danger btn-sm">Inspect Top Critical</button>
-            <button type="button" id="critical-alert-queue-btn" class="btn btn-light-danger btn-sm">View Queue</button>
+            <button type="button" id="critical-alert-inspect-btn" class="btn btn-danger btn-sm">INSPECT TOP CRITICAL</button>
+            <button type="button" id="critical-alert-queue-btn" class="btn btn-outline btn-sm">VIEW QUEUE</button>
           </div>
         </div>
 
@@ -293,40 +282,40 @@
           <!-- PAGE 2: DASHBOARD                                             -->
           <!-- ============================================================= -->
           <section id="page-dashboard" class="page-section active">
-            <!-- KPI Cards Grid -->
+            <!-- Unified Minimal Architectural KPI Grid -->
             <div class="kpi-grid">
               <div class="kpi-card kpi-total">
-                <div class="kpi-label">Total Registered</div>
+                <div class="kpi-label">01 / TOTAL</div>
                 <div id="kpi-total" class="kpi-value">0</div>
-                <div class="kpi-foot">All records in SQLite</div>
+                <div class="kpi-foot">SQLite records</div>
               </div>
               <div class="kpi-card kpi-critical">
-                <div class="kpi-label">Critical Priority</div>
+                <div class="kpi-label">02 / CRITICAL</div>
                 <div id="kpi-critical" class="kpi-value">0</div>
                 <div class="kpi-foot"><span class="dot-inline red"></span>Rank #1 Immediate</div>
               </div>
               <div class="kpi-card kpi-high">
-                <div class="kpi-label">High Priority</div>
+                <div class="kpi-label">03 / HIGH</div>
                 <div id="kpi-high" class="kpi-value">0</div>
                 <div class="kpi-foot"><span class="dot-inline orange"></span>Rank #2 Urgent</div>
               </div>
               <div class="kpi-card kpi-moderate">
-                <div class="kpi-label">Moderate Priority</div>
+                <div class="kpi-label">04 / MODERATE</div>
                 <div id="kpi-moderate" class="kpi-value">0</div>
                 <div class="kpi-foot"><span class="dot-inline yellow"></span>Rank #3 Standard</div>
               </div>
               <div class="kpi-card kpi-low">
-                <div class="kpi-label">Low Priority</div>
+                <div class="kpi-label">05 / LOW</div>
                 <div id="kpi-low" class="kpi-value">0</div>
-                <div class="kpi-foot"><span class="dot-inline green"></span>Rank #4 Non-Urgent</div>
+                <div class="kpi-foot"><span class="dot-inline green"></span>Rank #4 Routine</div>
               </div>
               <div class="kpi-card kpi-waiting">
-                <div class="kpi-label">Patients Waiting</div>
+                <div class="kpi-label">06 / WAITING</div>
                 <div id="kpi-waiting" class="kpi-value">0</div>
                 <div id="kpi-under-treatment-note" class="kpi-foot">0 Under Treatment</div>
               </div>
               <div class="kpi-card kpi-attended">
-                <div class="kpi-label">Patients Attended</div>
+                <div class="kpi-label">07 / ATTENDED</div>
                 <div id="kpi-attended" class="kpi-value">0</div>
                 <div class="kpi-foot">Completed triage</div>
               </div>
@@ -337,10 +326,10 @@
               <div class="card">
                 <div class="card-header">
                   <div>
-                    <h3>Patient Distribution by Priority Level</h3>
+                    <h3>PRIORITY DISTRIBUTION</h3>
                     <p class="card-subtitle">ML-predicted severity breakdown across all registered patients</p>
                   </div>
-                  <span class="pill-badge pill-blue">Chart.js Live</span>
+                  <span class="pill-badge">(Chart.js)</span>
                 </div>
                 <div class="chart-wrap">
                   <canvas id="chart-priority-dist"></canvas>
@@ -350,10 +339,10 @@
               <div class="card">
                 <div class="card-header">
                   <div>
-                    <h3>Triage Status by Priority Category</h3>
-                    <p class="card-subtitle">Waiting vs. Under Treatment vs. Attended patients per tier</p>
+                    <h3>STATUS BY PRIORITY TIER</h3>
+                    <p class="card-subtitle">Waiting vs. Under Treatment vs. Attended per severity level</p>
                   </div>
-                  <span class="pill-badge pill-teal">Real-Time</span>
+                  <span class="pill-badge">(Live)</span>
                 </div>
                 <div class="chart-wrap">
                   <canvas id="chart-status-priority"></canvas>
@@ -361,19 +350,19 @@
               </div>
             </div>
 
-            <!-- Live Waiting List Preview + Quick Actions -->
+            <!-- Live Waiting List Preview -->
             <div class="card">
               <div class="card-header card-header-wrap">
                 <div>
-                  <h3>Emergency Waiting List — Top Priority Queue</h3>
-                  <p class="card-subtitle">Automatically ordered by Min-Heap Priority Queue (Severity Rank &rarr; Earliest Arrival Time)</p>
+                  <h3>EMERGENCY WAITING LIST — TOP PRIORITY QUEUE</h3>
+                  <p class="card-subtitle">Min-Heap ordering: Severity Rank &rarr; Earliest Arrival Time (FIFO)</p>
                 </div>
                 <div class="btn-group">
-                  <button type="button" id="dash-attend-next-btn" class="btn btn-teal btn-sm">
-                    Call Next Urgent Patient
+                  <button type="button" id="dash-attend-next-btn" class="btn btn-primary btn-sm">
+                    CALL NEXT URGENT
                   </button>
                   <button type="button" id="dash-view-queue-btn" class="btn btn-outline btn-sm">
-                    Full Priority Queue &rarr;
+                    FULL QUEUE &rarr;
                   </button>
                 </div>
               </div>
@@ -382,12 +371,12 @@
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th>Queue #</th>
+                      <th>#</th>
                       <th>Patient</th>
                       <th>Key Vitals</th>
                       <th>Symptoms</th>
-                      <th>Predicted Priority</th>
-                      <th>Arrival Time</th>
+                      <th>Priority</th>
+                      <th>Arrival</th>
                       <th>Action</th>
                     </tr>
                   </thead>
@@ -404,49 +393,47 @@
           <!-- ============================================================= -->
           <section id="page-register" class="page-section">
             <div class="two-col-layout register-layout">
-              <!-- Registration Form -->
               <div class="card">
                 <div class="card-header card-header-wrap">
                   <div>
-                    <h3>Register New Emergency Patient</h3>
-                    <p class="card-subtitle">Enter simulated patient health parameters to predict severity and enqueue automatically</p>
+                    <h3>REGISTER NEW PATIENT</h3>
+                    <p class="card-subtitle">Input simulated health parameters for automated ML severity classification</p>
                   </div>
                   <div class="patient-id-pill">
-                    <span>Auto ID:</span>
+                    <span>ID:</span>
                     <strong id="reg-patient-id-display">PAT-2026-0001</strong>
                   </div>
                 </div>
 
-                <!-- Quick Demo Preset Buttons for Live Presentation -->
                 <div class="preset-bar">
-                  <span class="preset-label">Quick Demo Fill:</span>
-                  <button type="button" class="preset-btn preset-critical" data-preset="critical">Critical Case</button>
-                  <button type="button" class="preset-btn preset-high" data-preset="high">High Case</button>
-                  <button type="button" class="preset-btn preset-moderate" data-preset="moderate">Moderate Case</button>
-                  <button type="button" class="preset-btn preset-low" data-preset="low">Low Case</button>
+                  <span class="preset-label">DEMO PRESET:</span>
+                  <button type="button" class="preset-btn preset-critical" data-preset="critical">Critical</button>
+                  <button type="button" class="preset-btn preset-high" data-preset="high">High</button>
+                  <button type="button" class="preset-btn preset-moderate" data-preset="moderate">Moderate</button>
+                  <button type="button" class="preset-btn preset-low" data-preset="low">Low</button>
                   <button type="button" id="reg-reset-btn" class="preset-btn preset-reset">Reset</button>
                 </div>
 
                 <form id="register-patient-form" class="patient-form" novalidate>
-                  <div class="form-section-title">1. Patient Demographics</div>
+                  <div class="form-section-title">01 / PATIENT DEMOGRAPHICS</div>
                   <div class="form-grid-3">
                     <div class="form-group">
-                      <label for="reg-patient-id">Patient ID (Auto-Generated)</label>
+                      <label for="reg-patient-id">PATIENT ID (AUTO)</label>
                       <input type="text" id="reg-patient-id" readonly class="readonly-input" />
                     </div>
                     <div class="form-group">
-                      <label for="reg-name">Patient Full Name *</label>
+                      <label for="reg-name">FULL NAME *</label>
                       <input type="text" id="reg-name" name="name" placeholder="e.g., Aarav Sharma" required />
                     </div>
                     <div class="form-group">
-                      <label for="reg-age">Age (Years) *</label>
-                      <input type="number" id="reg-age" name="age" min="0" max="120" placeholder="e.g., 45" required />
+                      <label for="reg-age">AGE (YRS) *</label>
+                      <input type="number" id="reg-age" name="age" min="0" max="120" placeholder="45" required />
                     </div>
                   </div>
 
                   <div class="form-grid-2">
                     <div class="form-group">
-                      <label for="reg-gender">Gender *</label>
+                      <label for="reg-gender">GENDER *</label>
                       <select id="reg-gender" name="gender" required>
                         <option value="Male">Male</option>
                         <option value="Female">Female</option>
@@ -454,41 +441,41 @@
                       </select>
                     </div>
                     <div class="form-group">
-                      <label for="reg-custom-symptoms">Additional / Custom Symptoms</label>
-                      <input type="text" id="reg-custom-symptoms" placeholder="Optional extra symptoms (comma-separated)" />
+                      <label for="reg-custom-symptoms">ADDITIONAL SYMPTOMS</label>
+                      <input type="text" id="reg-custom-symptoms" placeholder="Optional comma-separated symptoms" />
                     </div>
                   </div>
 
-                  <div class="form-section-title">2. Select Presenting Symptoms *</div>
+                  <div class="form-section-title">02 / PRESENTING SYMPTOMS *</div>
                   <div id="reg-symptom-chips" class="symptom-chips-grid"></div>
 
-                  <div class="form-section-title">3. Simulated Vital Signs &amp; Health Parameters *</div>
+                  <div class="form-section-title">03 / SIMULATED HEALTH PARAMETERS *</div>
                   <div class="form-grid-3">
                     <div class="form-group">
-                      <label for="reg-temp">Body Temperature (°C) <span class="hint">Normal: 36.1–37.2</span></label>
+                      <label for="reg-temp">TEMPERATURE (°C) <span class="hint">36.1–37.2</span></label>
                       <input type="number" id="reg-temp" name="temperature" step="0.1" min="32" max="43.5" placeholder="37.0" required />
                     </div>
                     <div class="form-group">
-                      <label for="reg-hr">Heart Rate (bpm) <span class="hint">Normal: 60–100</span></label>
+                      <label for="reg-hr">HEART RATE (BPM) <span class="hint">60–100</span></label>
                       <input type="number" id="reg-hr" name="heart_rate" min="25" max="240" placeholder="82" required />
                     </div>
                     <div class="form-group">
-                      <label for="reg-spo2">Oxygen Saturation SpO2 (%) <span class="hint">Normal: 95–100</span></label>
+                      <label for="reg-spo2">SPO2 (%) <span class="hint">95–100</span></label>
                       <input type="number" id="reg-spo2" name="spo2" step="0.5" min="50" max="100" placeholder="98" required />
                     </div>
                   </div>
 
                   <div class="form-grid-3">
                     <div class="form-group">
-                      <label for="reg-sys-bp">Systolic BP (mmHg) <span class="hint">Normal: 90–120</span></label>
+                      <label for="reg-sys-bp">SYSTOLIC BP (MMHG) <span class="hint">90–120</span></label>
                       <input type="number" id="reg-sys-bp" name="systolic_bp" min="50" max="260" placeholder="120" required />
                     </div>
                     <div class="form-group">
-                      <label for="reg-dia-bp">Diastolic BP (mmHg) <span class="hint">Normal: 60–80</span></label>
+                      <label for="reg-dia-bp">DIASTOLIC BP (MMHG) <span class="hint">60–80</span></label>
                       <input type="number" id="reg-dia-bp" name="diastolic_bp" min="30" max="160" placeholder="80" required />
                     </div>
                     <div class="form-group">
-                      <label for="reg-rr">Respiratory Rate (/min) <span class="hint">Normal: 12–20</span></label>
+                      <label for="reg-rr">RESP. RATE (/MIN) <span class="hint">12–20</span></label>
                       <input type="number" id="reg-rr" name="respiratory_rate" min="4" max="60" placeholder="16" required />
                     </div>
                   </div>
@@ -497,7 +484,7 @@
 
                   <div class="form-actions">
                     <button type="submit" id="register-submit-btn" class="btn btn-primary btn-lg">
-                      Submit Patient &amp; Predict Severity
+                      SUBMIT PATIENT &amp; RUN ML TRIAGE &rarr;
                     </button>
                   </div>
                 </form>
@@ -507,59 +494,53 @@
               <div class="card result-side-card">
                 <div class="card-header">
                   <div>
-                    <h3>ML Triage Prediction Result</h3>
-                    <p class="card-subtitle">Automated classification &amp; queue placement</p>
+                    <h3>ML CLASSIFICATION OUTPUT</h3>
+                    <p class="card-subtitle">Automated severity prediction &amp; heap placement</p>
                   </div>
                 </div>
 
-                <!-- Empty/Initial Explainer State -->
                 <div id="reg-result-placeholder" class="result-placeholder">
-                  <div class="placeholder-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="40" height="40">
-                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                    </svg>
-                  </div>
-                  <h4>Ready to Evaluate Patient</h4>
-                  <p>Fill out the simulated health parameters on the left and click <strong>Submit Patient</strong>.</p>
+                  <div class="placeholder-index">00 // AWAITING INPUT</div>
+                  <h4>READY TO EVALUATE</h4>
+                  <p>Submit simulated patient vitals to execute classification and priority queuing.</p>
                   <ol class="how-it-works-list">
-                    <li>Parameters are validated and encoded with symptom urgency scores.</li>
-                    <li>Scikit-learn <strong>Random Forest</strong> predicts severity &amp; confidence.</li>
-                    <li>Patient is saved to <strong>SQLite</strong> and pushed into the <strong>Priority Queue</strong>.</li>
+                    <li>Parameters validated and symptoms encoded into numeric urgency features.</li>
+                    <li>Scikit-learn Random Forest computes severity class and confidence score.</li>
+                    <li>Record persisted in SQLite and pushed into Min-Heap Priority Queue.</li>
                   </ol>
                 </div>
 
-                <!-- Populated Result State -->
                 <div id="reg-result-output" class="result-output hidden">
                   <div id="reg-result-banner" class="severity-banner">
-                    <div class="severity-banner-label">Predicted Severity Category</div>
-                    <div id="reg-result-priority" class="severity-banner-value">Critical</div>
-                    <div id="reg-result-confidence" class="severity-banner-sub">95.2% Model Confidence</div>
+                    <div class="severity-banner-label">PREDICTED SEVERITY</div>
+                    <div id="reg-result-priority" class="severity-banner-value">CRITICAL</div>
+                    <div id="reg-result-confidence" class="severity-banner-sub">95.2% Confidence</div>
                   </div>
 
                   <div class="result-meta-grid">
                     <div class="result-meta-item">
-                      <span>Patient ID</span>
+                      <span>PATIENT ID</span>
                       <strong id="reg-res-pid">—</strong>
                     </div>
                     <div class="result-meta-item">
-                      <span>Waiting Queue Rank</span>
+                      <span>QUEUE RANK</span>
                       <strong id="reg-res-rank">#1</strong>
                     </div>
                   </div>
 
                   <div class="result-section">
-                    <h4>Class Probability Distribution</h4>
+                    <h4>CLASS PROBABILITIES</h4>
                     <div id="reg-res-probs" class="prob-bars"></div>
                   </div>
 
                   <div class="result-section">
-                    <h4>Reason for Classification</h4>
+                    <h4>REASON FOR CLASSIFICATION</h4>
                     <p id="reg-res-reason" class="reason-box"></p>
                   </div>
 
                   <div class="btn-group btn-group-full">
-                    <button type="button" id="reg-view-detail-btn" class="btn btn-primary btn-sm">Open Patient Details</button>
-                    <button type="button" id="reg-view-queue-btn" class="btn btn-outline btn-sm">View Priority Queue</button>
+                    <button type="button" id="reg-view-detail-btn" class="btn btn-primary btn-sm">PATIENT DETAILS</button>
+                    <button type="button" id="reg-view-queue-btn" class="btn btn-outline btn-sm">PRIORITY QUEUE</button>
                   </div>
                 </div>
               </div>
@@ -573,44 +554,39 @@
             <div class="card">
               <div class="card-header card-header-wrap">
                 <div>
-                  <h3>Emergency Patient Priority Queue</h3>
+                  <h3>PATIENT PRIORITY QUEUE</h3>
                   <p class="card-subtitle">
-                    Min-Heap ordering: <strong>Critical (1) &rarr; High (2) &rarr; Moderate (3) &rarr; Low (4)</strong> with earliest <strong>Arrival Time</strong> tie-breaking
+                    Min-Heap Order: Critical (1) &rarr; High (2) &rarr; Moderate (3) &rarr; Low (4) · Tie-Breaker: Arrival Time (FIFO)
                   </p>
                 </div>
                 <div class="btn-group">
-                  <button type="button" id="queue-attend-next-btn" class="btn btn-teal">
-                    Call Next Urgent Patient (Dequeue)
+                  <button type="button" id="queue-attend-next-btn" class="btn btn-primary btn-sm">
+                    DEQUEUE NEXT URGENT
                   </button>
-                  <button type="button" id="queue-export-btn" class="btn btn-outline">
-                    Download CSV
+                  <button type="button" id="queue-export-btn" class="btn btn-outline btn-sm">
+                    EXPORT CSV
                   </button>
                 </div>
               </div>
 
-              <!-- Queue View Tabs (Waiting List / Active / All / Patient History) -->
               <div class="queue-tabs" role="tablist">
-                <button type="button" class="tab-btn active" data-view="waiting">Waiting List</button>
-                <button type="button" class="tab-btn" data-view="active">Active (Waiting + Treatment)</button>
-                <button type="button" class="tab-btn" data-view="all">All Patients</button>
-                <button type="button" class="tab-btn" data-view="history">Patient History (Attended)</button>
+                <button type="button" class="tab-btn active" data-view="waiting">01 / Waiting List</button>
+                <button type="button" class="tab-btn" data-view="active">02 / Active Queue</button>
+                <button type="button" class="tab-btn" data-view="all">03 / All Patients</button>
+                <button type="button" class="tab-btn" data-view="history">04 / Patient History</button>
               </div>
 
-              <!-- Filters & Search Controls -->
               <div class="filter-bar">
                 <div class="filter-search">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                  </svg>
                   <input type="search" id="queue-search-input" placeholder="Search by patient name, ID, or symptom..." />
                 </div>
 
                 <div class="priority-filter-pills" id="queue-priority-filters">
-                  <button type="button" class="filter-pill active" data-priority="All">All Priorities</button>
-                  <button type="button" class="filter-pill pill-f-critical" data-priority="Critical">Critical</button>
-                  <button type="button" class="filter-pill pill-f-high" data-priority="High">High</button>
-                  <button type="button" class="filter-pill pill-f-moderate" data-priority="Moderate">Moderate</button>
-                  <button type="button" class="filter-pill pill-f-low" data-priority="Low">Low</button>
+                  <button type="button" class="filter-pill active" data-priority="All">ALL</button>
+                  <button type="button" class="filter-pill pill-f-critical" data-priority="Critical">CRITICAL</button>
+                  <button type="button" class="filter-pill pill-f-high" data-priority="High">HIGH</button>
+                  <button type="button" class="filter-pill pill-f-moderate" data-priority="Moderate">MODERATE</button>
+                  <button type="button" class="filter-pill pill-f-low" data-priority="Low">LOW</button>
                 </div>
 
                 <select id="queue-status-filter" class="status-select" aria-label="Filter by status">
@@ -623,19 +599,19 @@
 
               <div class="queue-meta-strip">
                 <span id="queue-count-label">Showing 0 patients</span>
-                <span class="queue-hint">Click any patient row to inspect complete vitals, ML explanation, and update status</span>
+                <span class="queue-hint">Click any row to inspect full vitals, ML reasoning, and update status</span>
               </div>
 
               <div class="table-responsive">
                 <table class="data-table queue-table">
                   <thead>
                     <tr>
-                      <th>Queue #</th>
+                      <th>#</th>
                       <th>Patient ID</th>
-                      <th>Patient Name &amp; Age</th>
+                      <th>Patient &amp; Age</th>
                       <th>Symptoms</th>
                       <th>Health Parameters</th>
-                      <th>Predicted Priority</th>
+                      <th>Priority</th>
                       <th>Arrival Time</th>
                       <th>Status</th>
                     </tr>
@@ -653,25 +629,24 @@
           <!-- ============================================================= -->
           <section id="page-details" class="page-section">
             <div class="details-toolbar">
-              <button type="button" id="details-back-btn" class="btn btn-outline btn-sm">&larr; Back to Priority Queue</button>
+              <button type="button" id="details-back-btn" class="btn btn-outline btn-sm">&larr; PRIORITY QUEUE</button>
               <div class="details-switcher">
-                <label for="details-patient-select">Select Patient:</label>
+                <label for="details-patient-select">RECORD:</label>
                 <select id="details-patient-select"></select>
               </div>
-              <button type="button" id="details-delete-btn" class="btn btn-outline-danger btn-sm">Delete Record</button>
+              <button type="button" id="details-delete-btn" class="btn btn-outline-danger btn-sm">DELETE RECORD</button>
             </div>
 
             <div id="details-empty" class="card empty-state-card hidden">
-              <h3>No Patient Records Available</h3>
-              <p>Register a new patient or load sample demo patients to inspect complete patient details.</p>
+              <h3>NO PATIENT RECORDS</h3>
+              <p>Register a new patient or load simulated demo data to view clinical records.</p>
               <div class="btn-group">
-                <button type="button" id="details-goto-register" class="btn btn-primary">Register New Patient</button>
-                <button type="button" id="details-load-demo" class="btn btn-outline">Load Sample Demo Data</button>
+                <button type="button" id="details-goto-register" class="btn btn-primary btn-sm">REGISTER PATIENT</button>
+                <button type="button" id="details-load-demo" class="btn btn-outline btn-sm">LOAD DEMO DATA</button>
               </div>
             </div>
 
             <div id="details-content" class="details-content">
-              <!-- Patient Header Card -->
               <div class="card detail-hero-card">
                 <div class="detail-hero-main">
                   <div class="detail-title-row">
@@ -681,25 +656,24 @@
                   </div>
                   <div class="detail-sub-meta">
                     <span><strong>ID:</strong> <span id="det-id">—</span></span>
-                    <span><strong>Age / Gender:</strong> <span id="det-age-gender">—</span></span>
-                    <span><strong>Arrival Time:</strong> <span id="det-arrival">—</span></span>
-                    <span><strong>Waiting Queue Rank:</strong> <span id="det-queue-pos">—</span></span>
+                    <span><strong>DEMOGRAPHICS:</strong> <span id="det-age-gender">—</span></span>
+                    <span><strong>ARRIVAL:</strong> <span id="det-arrival">—</span></span>
+                    <span><strong>QUEUE:</strong> <span id="det-queue-pos">—</span></span>
                   </div>
                 </div>
                 <div class="detail-confidence-box">
-                  <div class="conf-label">ML Model Confidence</div>
+                  <div class="conf-label">ML CONFIDENCE</div>
                   <div id="det-confidence" class="conf-value">0%</div>
                 </div>
               </div>
 
-              <!-- Update Status Action Card -->
               <div class="card status-control-card">
                 <div class="status-control-left">
-                  <h3>Update Patient Status</h3>
-                  <p class="card-subtitle">Change patient clinical triage stage — updates Priority Queue and Dashboard immediately</p>
+                  <h3>UPDATE TRIAGE STATUS</h3>
+                  <p class="card-subtitle">Synchronizes SQLite, Priority Queue, and Dashboard metrics immediately</p>
                 </div>
                 <div class="status-control-right">
-                  <input type="text" id="det-status-note" class="status-note-input" placeholder="Optional note (e.g., Moved to ER Bay 2)" />
+                  <input type="text" id="det-status-note" class="status-note-input" placeholder="Optional note (e.g., Assigned ER Bay 2)" />
                   <div class="status-btn-group">
                     <button type="button" class="btn status-action-btn" data-status="Waiting">Waiting</button>
                     <button type="button" class="btn status-action-btn" data-status="Under Treatment">Under Treatment</button>
@@ -708,28 +682,26 @@
                 </div>
               </div>
 
-              <!-- Vitals Cards -->
               <div class="vitals-detail-grid" id="det-vitals-grid"></div>
 
-              <!-- Classification Reason + Probabilities + History -->
               <div class="two-col-layout">
                 <div class="card">
                   <div class="card-header">
                     <div>
-                      <h3>Predicted Severity &amp; Classification Reason</h3>
-                      <p class="card-subtitle">Explainable summary of simulated parameters influencing the ML prediction</p>
+                      <h3>SEVERITY &amp; CLASSIFICATION REASON</h3>
+                      <p class="card-subtitle">Simulated parameters driving the Scikit-learn output</p>
                     </div>
                   </div>
                   <div class="detail-symptoms-wrap">
-                    <div class="sub-label">Reported Symptoms</div>
+                    <div class="sub-label">REPORTED SYMPTOMS</div>
                     <div id="det-symptoms-list" class="symptom-tag-list"></div>
                   </div>
                   <div class="detail-reason-wrap">
-                    <div class="sub-label">Classification Explanation</div>
+                    <div class="sub-label">EXPLANATION</div>
                     <p id="det-reason" class="reason-box"></p>
                   </div>
                   <div class="detail-probs-wrap">
-                    <div class="sub-label">Class Probability Breakdown</div>
+                    <div class="sub-label">PROBABILITY DISTRIBUTION</div>
                     <div id="det-probs" class="prob-bars"></div>
                   </div>
                 </div>
@@ -737,8 +709,8 @@
                 <div class="card">
                   <div class="card-header">
                     <div>
-                      <h3>Patient Status History</h3>
-                      <p class="card-subtitle">Audit log of registration and triage status transitions</p>
+                      <h3>PATIENT STATUS HISTORY</h3>
+                      <p class="card-subtitle">Chronological SQLite audit trail</p>
                     </div>
                   </div>
                   <div id="det-history-timeline" class="history-timeline"></div>
@@ -752,18 +724,16 @@
           <!-- ============================================================= -->
           <section id="page-ml" class="page-section">
             <div class="ml-disclaimer-banner">
-              <strong>Educational ML Simulation Notice:</strong> This Scikit-learn Random Forest classifier is trained on a
-              <strong>synthetic educational dataset</strong> (<span id="ml-dataset-size-inline">2,400</span> simulated records).
-              It illustrates machine learning prioritization concepts and is <strong>not</strong> a medically validated diagnostic tool.
+              <strong>[EDUCATIONAL ML SIMULATION]</strong> Trained on a synthetic dataset of
+              <span id="ml-dataset-size-inline">2,400</span> simulated records. Predictions demonstrate classification mechanics and are not medically validated diagnoses.
             </div>
 
-            <!-- Interactive Live ML Simulator -->
             <div class="two-col-layout ml-sim-layout">
               <div class="card">
                 <div class="card-header card-header-wrap">
                   <div>
-                    <h3>Interactive ML Severity Simulator</h3>
-                    <p class="card-subtitle">Adjust simulated health parameters and test Scikit-learn predictions live without modifying the queue</p>
+                    <h3>LIVE ML SEVERITY SIMULATOR</h3>
+                    <p class="card-subtitle">Test Scikit-learn predictions interactively without modifying the database</p>
                   </div>
                   <div class="preset-bar compact">
                     <button type="button" class="preset-btn preset-critical" data-ml-preset="critical">Critical</button>
@@ -776,38 +746,38 @@
                 <form id="ml-sim-form" class="ml-sim-form" novalidate>
                   <div class="form-grid-3">
                     <div class="form-group">
-                      <label for="ml-age">Age (Years)</label>
+                      <label for="ml-age">AGE (YRS)</label>
                       <input type="number" id="ml-age" value="58" min="0" max="120" required />
                     </div>
                     <div class="form-group">
-                      <label for="ml-temp">Temperature (°C)</label>
+                      <label for="ml-temp">TEMP (°C)</label>
                       <input type="number" id="ml-temp" value="38.9" step="0.1" min="32" max="43.5" required />
                     </div>
                     <div class="form-group">
-                      <label for="ml-hr">Heart Rate (bpm)</label>
+                      <label for="ml-hr">HR (BPM)</label>
                       <input type="number" id="ml-hr" value="124" min="25" max="240" required />
                     </div>
                   </div>
                   <div class="form-grid-4">
                     <div class="form-group">
-                      <label for="ml-spo2">SpO2 (%)</label>
+                      <label for="ml-spo2">SPO2 (%)</label>
                       <input type="number" id="ml-spo2" value="91.0" step="0.5" min="50" max="100" required />
                     </div>
                     <div class="form-group">
-                      <label for="ml-sys-bp">Systolic BP</label>
+                      <label for="ml-sys-bp">SYS BP</label>
                       <input type="number" id="ml-sys-bp" value="164" min="50" max="260" required />
                     </div>
                     <div class="form-group">
-                      <label for="ml-dia-bp">Diastolic BP</label>
+                      <label for="ml-dia-bp">DIA BP</label>
                       <input type="number" id="ml-dia-bp" value="100" min="30" max="160" required />
                     </div>
                     <div class="form-group">
-                      <label for="ml-rr">Resp. Rate</label>
+                      <label for="ml-rr">RESP RATE</label>
                       <input type="number" id="ml-rr" value="25" min="4" max="60" required />
                     </div>
                   </div>
                   <div class="form-group">
-                    <label for="ml-symptoms">Simulated Symptoms</label>
+                    <label for="ml-symptoms">SIMULATED SYMPTOMS</label>
                     <input type="text" id="ml-symptoms" value="Persistent High Fever, Severe Abdominal Pain" required />
                     <div id="ml-symptom-quick-chips" class="mini-chips-row"></div>
                   </div>
@@ -815,7 +785,7 @@
                   <div id="ml-sim-error" class="form-error hidden" role="alert"></div>
 
                   <button type="submit" id="ml-predict-btn" class="btn btn-primary btn-block">
-                    Run Scikit-learn Prediction
+                    RUN SCIKIT-LEARN PREDICTION &rarr;
                   </button>
                 </form>
               </div>
@@ -823,44 +793,43 @@
               <div class="card">
                 <div class="card-header">
                   <div>
-                    <h3>Live Prediction &amp; Confidence Output</h3>
-                    <p class="card-subtitle">Class probabilities computed by the trained Random Forest model</p>
+                    <h3>PREDICTION &amp; CONFIDENCE</h3>
+                    <p class="card-subtitle">Random Forest probability vector across all 4 severity classes</p>
                   </div>
                 </div>
-                <div id="ml-output-banner" class="severity-banner banner-high">
-                  <div class="severity-banner-label">Predicted Category</div>
+                <div id="ml-output-banner" class="severity-banner banner-High">
+                  <div class="severity-banner-label">PREDICTED CATEGORY</div>
                   <div id="ml-output-priority" class="severity-banner-value">High</div>
-                  <div id="ml-output-confidence" class="severity-banner-sub">Click "Run Scikit-learn Prediction" to evaluate</div>
+                  <div id="ml-output-confidence" class="severity-banner-sub">Click "Run Scikit-learn Prediction"</div>
                 </div>
                 <div class="chart-wrap chart-wrap-sm">
                   <canvas id="chart-ml-probs"></canvas>
                 </div>
                 <div class="result-section">
-                  <h4>Feature-Driven Explanation</h4>
-                  <p id="ml-output-reason" class="reason-box">Adjust the simulated vitals and run prediction to inspect how the model classifies severity.</p>
+                  <h4>EXPLANATION</h4>
+                  <p id="ml-output-reason" class="reason-box">Adjust simulated vitals and run prediction to inspect classification drivers.</p>
                 </div>
               </div>
             </div>
 
-            <!-- Model Performance Metrics -->
             <div class="kpi-grid kpi-grid-4">
               <div class="kpi-card">
-                <div class="kpi-label">ML Algorithm</div>
+                <div class="kpi-label">01 / ALGORITHM</div>
                 <div id="ml-metric-algo" class="kpi-value kpi-value-sm">Random Forest</div>
                 <div class="kpi-foot">Scikit-learn Pipeline</div>
               </div>
-              <div class="kpi-card kpi-attended">
-                <div class="kpi-label">Test Accuracy</div>
+              <div class="kpi-card">
+                <div class="kpi-label">02 / TEST ACCURACY</div>
                 <div id="ml-metric-acc" class="kpi-value">—</div>
                 <div id="ml-metric-cv" class="kpi-foot">5-Fold CV: —</div>
               </div>
-              <div class="kpi-card kpi-waiting">
-                <div class="kpi-label">Macro F1-Score</div>
+              <div class="kpi-card">
+                <div class="kpi-label">03 / MACRO F1</div>
                 <div id="ml-metric-f1" class="kpi-value">—</div>
-                <div class="kpi-foot">Balanced across 4 classes</div>
+                <div class="kpi-foot">4-Class Balanced</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-label">Synthetic Dataset</div>
+                <div class="kpi-label">04 / DATASET SIZE</div>
                 <div id="ml-metric-size" class="kpi-value">—</div>
                 <div id="ml-metric-trained" class="kpi-foot">Trained timestamp</div>
               </div>
@@ -870,10 +839,10 @@
               <div class="card">
                 <div class="card-header card-header-wrap">
                   <div>
-                    <h3>Model Feature Importance (%)</h3>
-                    <p class="card-subtitle">Relative weight of each simulated health parameter in classification</p>
+                    <h3>FEATURE IMPORTANCE (%)</h3>
+                    <p class="card-subtitle">Relative weight of each health parameter in Random Forest splits</p>
                   </div>
-                  <button type="button" id="ml-retrain-btn" class="btn btn-outline btn-sm">Retrain Model</button>
+                  <button type="button" id="ml-retrain-btn" class="btn btn-outline btn-sm">RETRAIN MODEL</button>
                 </div>
                 <div class="chart-wrap">
                   <canvas id="chart-feature-importance"></canvas>
@@ -883,7 +852,7 @@
               <div class="card">
                 <div class="card-header">
                   <div>
-                    <h3>Evaluation Confusion Matrix &amp; Class Metrics</h3>
+                    <h3>CONFUSION MATRIX &amp; CLASS REPORT</h3>
                     <p class="card-subtitle">Held-out 20% synthetic test set evaluation</p>
                   </div>
                 </div>
@@ -898,6 +867,17 @@
           </section>
 
         </main>
+
+        <!-- Minimal Architectural Footer -->
+        <footer class="workspace-footer">
+          <div class="reg-rule" aria-hidden="true"></div>
+          <div class="editorial-footer-bar">
+            <span>\x\</span>
+            <span>Status: <span class="cobalt-tag">(Lead Op)</span></span>
+            <span>Material of Life // MediQueue AI</span>
+            <span>\x\</span>
+          </div>
+        </footer>
       </div>
     </div>
   </div>
@@ -908,21 +888,20 @@
   <div id="clear-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="clear-modal-title">Clear Patient Data</h3>
+        <h3 id="clear-modal-title">CLEAR PATIENT DATA</h3>
         <button type="button" id="clear-modal-close" class="icon-btn" aria-label="Close modal">&times;</button>
       </div>
       <p class="modal-body-text">
-        Choose whether to clear only the preloaded sample/demo patients or wipe all records from the local SQLite database. You can reload sample demo data anytime.
+        Choose whether to clear only preloaded sample/demo records or clear all records from SQLite. Demo patients can be reloaded anytime.
       </p>
       <div class="modal-actions">
-        <button type="button" id="confirm-clear-demo-btn" class="btn btn-warning">Clear Demo Patients Only</button>
-        <button type="button" id="confirm-clear-all-btn" class="btn btn-danger">Clear All Patients</button>
-        <button type="button" id="cancel-clear-btn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="confirm-clear-demo-btn" class="btn btn-warning btn-sm">CLEAR DEMO ONLY</button>
+        <button type="button" id="confirm-clear-all-btn" class="btn btn-danger btn-sm">CLEAR ALL</button>
+        <button type="button" id="cancel-clear-btn" class="btn btn-outline btn-sm">CANCEL</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
