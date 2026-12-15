@@ -1,0 +1,20 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated SQLite DB & trained model artifacts (rebuilt automatically on Render & local startup)
+database/*.db
+database/*.db-journal
+model/triage_model.joblib
+model/model_metrics.json
+model/synthetic_triage_dataset.csv
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db
+*.log
