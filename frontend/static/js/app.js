@@ -257,12 +257,12 @@
   function triggerStaggeredReveals(rootEl) {
     if (!rootEl) return;
     const targets = rootEl.querySelectorAll(
-      ".kpi-card, .card, .vital-card, .login-tech-col, .login-visual-col, .login-form-col"
+      ".bento-card, .kpi-card, .card, .vital-card, .login-hero-col, .login-form-col"
     );
     targets.forEach((el, idx) => {
       el.classList.add("reveal-up");
       el.classList.remove("is-visible");
-      el.style.setProperty("--reveal-delay", `${Math.min(idx, 7) * 65}ms`);
+      el.style.setProperty("--reveal-delay", `${Math.min(idx, 8) * 60}ms`);
     });
 
     requestAnimationFrame(() => {
@@ -275,6 +275,40 @@
         }
       });
     });
+  }
+
+  function renderRadialGauge(percentVal = 99.4) {
+    const group = $("gauge-ticks");
+    if (!group) return;
+    const pct = Math.max(0, Math.min(100, Number(percentVal) || 0));
+    const totalTicks = 40;
+    const cx = 110;
+    const cy = 108;
+    const rOuter = 86;
+    const rInner = 74;
+    const startAngle = -200;
+    const endAngle = 20;
+    const activeIdx = Math.round((pct / 100) * (totalTicks - 1));
+
+    let svg = "";
+    for (let i = 0; i < totalTicks; i++) {
+      const t = i / (totalTicks - 1);
+      const deg = startAngle + t * (endAngle - startAngle);
+      const rad = (deg * Math.PI) / 180;
+      const isNeedle = i === activeIdx;
+      const r1 = isNeedle ? rInner - 5 : rInner;
+      const r2 = isNeedle ? rOuter + 4 : rOuter;
+      const x1 = (cx + Math.cos(rad) * r1).toFixed(1);
+      const y1 = (cy + Math.sin(rad) * r1).toFixed(1);
+      const x2 = (cx + Math.cos(rad) * r2).toFixed(1);
+      const y2 = (cy + Math.sin(rad) * r2).toFixed(1);
+      const stroke = isNeedle ? "#1e2024" : i <= activeIdx ? "rgba(30,32,36,0.58)" : "rgba(30,32,36,0.18)";
+      const width = isNeedle ? "2.4" : "1.1";
+      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" />`;
+    }
+    group.innerHTML = svg;
+    const labelEl = $("dash-ml-acc");
+    if (labelEl) labelEl.textContent = `${pct.toFixed(1)}%`;
   }
 
   function animateCounter(el, targetVal) {
@@ -347,22 +381,22 @@
       }, 4800);
     }
 
-    // Subtle damped mouse parallax on the sculptural heart stage
-    const stage = document.querySelector(".sculpt-stage");
-    const heart = document.querySelector(".sculpt-heart-img");
-    if (stage && heart && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Subtle damped mouse parallax on the glowing silhouette stages
+    document.querySelectorAll(".silhouette-stage").forEach((stage) => {
+      const img = stage.querySelector(".aura-silhouette-img");
+      if (!img || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       stage.addEventListener("mousemove", (e) => {
         const rect = stage.getBoundingClientRect();
-        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-        heart.style.animation = "none";
-        heart.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+        img.style.animation = "none";
+        img.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
       });
       stage.addEventListener("mouseleave", () => {
-        heart.style.transform = "";
-        heart.style.animation = "";
+        img.style.transform = "";
+        img.style.animation = "";
       });
-    }
+    });
   }
 
   function initStickyNavScroll() {
@@ -418,7 +452,16 @@
   }
 
   async function bootstrapAppData() {
-    await Promise.all([loadSymptomsCatalog(), refreshDashboard(), refreshNextPatientId()]);
+    await Promise.all([loadSymptomsCatalog(), refreshDashboard(), refreshNextPatientId(), refreshDashboardGauge()]);
+  }
+
+  async function refreshDashboardGauge() {
+    try {
+      const data = await api("/api/ml/metrics");
+      renderRadialGauge(data.metrics?.accuracy ?? 99.4);
+    } catch (_) {
+      renderRadialGauge(99.4);
+    }
   }
 
   function navigateTo(pageName, options = {}) {
@@ -434,6 +477,8 @@
 
     $("topbar-title").textContent = PAGE_META[pageName].title;
     $("topbar-subtitle").textContent = PAGE_META[pageName].subtitle;
+    const subHeader = $("subpage-header");
+    if (subHeader) subHeader.classList.toggle("hidden", pageName === "dashboard");
     triggerStaggeredReveals($(`page-${pageName}`));
 
     if (pageName === "dashboard") {
@@ -463,17 +508,69 @@
       animateCounter($("kpi-moderate"), s.moderate);
       animateCounter($("kpi-low"), s.low);
       animateCounter($("kpi-waiting"), s.waiting);
-      $("kpi-under-treatment-note").textContent = `${s.under_treatment} Under Treatment`;
+      $("kpi-under-treatment-note").textContent = `${s.under_treatment} in care`;
       animateCounter($("kpi-attended"), s.attended);
       $("nav-waiting-badge").textContent = s.waiting;
       updateTelemetryTicker(s);
 
+      // Update serene Bento Hero dynamic copy, callout pins & cards
+      const activeTotal = (s.waiting || 0) + (s.under_treatment || 0);
+      const heroHeadline = $("dash-hero-headline");
+      if (heroHeadline) {
+        heroHeadline.innerHTML =
+          s.critical > 0
+            ? `${s.critical} critical case${s.critical > 1 ? "s" : ""}<br />need attention.`
+            : `Triage queue is<br />balanced.`;
+      }
+      const pinCrit = $("pin-critical-stat");
+      if (pinCrit) pinCrit.textContent = `${s.critical} critical`;
+      const pinWait = $("pin-waiting-stat");
+      if (pinWait) pinWait.textContent = `${s.waiting} waiting`;
+      animateCounter($("bento-active-stat"), activeTotal);
+      const checkNote = $("checklist-waiting-note");
+      if (checkNote) checkNote.textContent = s.waiting > 0 ? `${s.waiting} waiting in priority queue` : "All waiting patients attended";
+
+      renderBentoNextUp(data.top_waiting || []);
       renderCriticalAlertBanner(data.critical_alerts || []);
       renderDashboardCharts(data.priority_distribution, data.status_by_priority);
       renderDashboardWaitingPreview(data.top_waiting || []);
     } catch (err) {
       showToast(err.message, "error");
     }
+  }
+
+  function renderBentoNextUp(waitingList) {
+    const container = $("bento-next-list");
+    if (!container) return;
+    const topItems = waitingList.slice(0, 3);
+    if (!topItems.length) {
+      container.innerHTML = `<div class="next-item-empty">No waiting patients in queue.</div>`;
+      return;
+    }
+    const dotColor = { Critical: "#c53030", High: "#c05621", Moderate: "#b7860b", Low: "#276749" };
+    container.innerHTML = topItems
+      .map(
+        (p) => `
+        <div class="next-item" data-pid="${escapeHtml(p.patient_id)}">
+          <div>
+            <div class="next-item-meta">
+              <span style="width:7px;height:7px;border-radius:50%;background:${dotColor[p.predicted_priority] || "#1e2024"};display:inline-block;"></span>
+              <span>#${p.queue_position} &bull; ${escapeHtml(p.predicted_priority)}</span>
+            </div>
+            <div class="next-item-name">${escapeHtml(p.name)}</div>
+            <div class="next-item-sub">SpO2 ${p.spo2}% · HR ${p.heart_rate} · ${escapeHtml(p.patient_id)}</div>
+          </div>
+          <span style="font-size:0.85rem;color:var(--ink-muted);">&rarr;</span>
+        </div>
+      `
+      )
+      .join("");
+
+    container.querySelectorAll(".next-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        navigateTo("details", { patientId: item.dataset.pid });
+      });
+    });
   }
 
   function renderCriticalAlertBanner(criticalAlerts) {
@@ -499,11 +596,11 @@
     if (typeof Chart === "undefined") return;
 
     const labels = ["Critical", "High", "Moderate", "Low"];
-    const colors = ["#a81515", "#9e3d06", "#735302", "#12542b"];
+    const colors = ["#c53030", "#c05621", "#d4a017", "#276749"];
     const counts = labels.map((l) => priorityDist?.[l] || 0);
-    const monoFont = { family: "'IBM Plex Mono', Consolas, monospace", size: 11 };
+    const uiFont = { family: "'Plus Jakarta Sans', system-ui, sans-serif", size: 11 };
 
-    // Chart 1: Minimal architectural doughnut
+    // Chart 1: Soft pastel doughnut inside Sage Bento card
     const ctx1 = $("chart-priority-dist").getContext("2d");
     if (state.charts.priorityDist) state.charts.priorityDist.destroy();
     state.charts.priorityDist = new Chart(ctx1, {
@@ -514,7 +611,7 @@
           {
             data: counts,
             backgroundColor: colors,
-            borderColor: "#c6cacf",
+            borderColor: "#d9e8dc",
             borderWidth: 2,
             hoverOffset: 4,
           },
@@ -526,14 +623,14 @@
         cutout: "66%",
         plugins: {
           legend: {
-            position: "bottom",
-            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#0f1114", font: monoFont },
+            position: "right",
+            labels: { padding: 8, usePointStyle: true, boxWidth: 7, color: "#1e2024", font: uiFont },
           },
         },
       },
     });
 
-    // Chart 2: Sharp architectural stacked bar by status
+    // Chart 2: Soft rounded bars inside Warm Golden Amber Bento card
     const ctx2 = $("chart-status-priority").getContext("2d");
     if (state.charts.statusByPriority) state.charts.statusByPriority.destroy();
     state.charts.statusByPriority = new Chart(ctx2, {
@@ -544,20 +641,20 @@
           {
             label: "Waiting",
             data: labels.map((l) => statusByPriority?.[l]?.Waiting || 0),
-            backgroundColor: "#1530d6",
-            borderRadius: 0,
+            backgroundColor: "#544180",
+            borderRadius: 6,
           },
           {
             label: "Under Treatment",
             data: labels.map((l) => statusByPriority?.[l]?.["Under Treatment"] || 0),
-            backgroundColor: "#9e3d06",
-            borderRadius: 0,
+            backgroundColor: "#b7791f",
+            borderRadius: 6,
           },
           {
             label: "Attended",
             data: labels.map((l) => statusByPriority?.[l]?.Attended || 0),
-            backgroundColor: "#0f1114",
-            borderRadius: 0,
+            backgroundColor: "#276749",
+            borderRadius: 6,
           },
         ],
       },
@@ -565,13 +662,14 @@
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          x: { stacked: true, grid: { display: false }, ticks: { color: "#0f1114", font: monoFont } },
-          y: { stacked: true, beginAtZero: true, grid: { color: "#9da2a8" }, ticks: { precision: 0, color: "#22262b", font: monoFont } },
+          x: { stacked: true, grid: { display: false }, ticks: { color: "#1e2024", font: uiFont } },
+          y: { stacked: true, beginAtZero: true, grid: { color: "rgba(30,32,36,0.08)" }, ticks: { precision: 0, color: "#4a4e57", font: uiFont } },
         },
         plugins: {
           legend: {
-            position: "bottom",
-            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#0f1114", font: monoFont },
+            position: "top",
+            align: "end",
+            labels: { padding: 10, usePointStyle: true, boxWidth: 7, color: "#1e2024", font: uiFont },
           },
         },
       },
@@ -1415,6 +1513,15 @@
     // Dashboard actions
     $("dash-attend-next-btn").addEventListener("click", handleAttendNextPatient);
     $("dash-view-queue-btn").addEventListener("click", () => navigateTo("queue"));
+    if ($("dash-hero-register-btn")) {
+      $("dash-hero-register-btn").addEventListener("click", () => navigateTo("register"));
+    }
+    if ($("dash-table-queue-btn")) {
+      $("dash-table-queue-btn").addEventListener("click", () => navigateTo("queue"));
+    }
+    if ($("bento-goto-ml-btn")) {
+      $("bento-goto-ml-btn").addEventListener("click", () => navigateTo("ml"));
+    }
 
     // Registration Page
     document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
