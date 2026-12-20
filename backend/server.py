@@ -14,6 +14,7 @@ import io
 import os
 from pathlib import Path
 from flask import Flask, Response, jsonify, render_template, request, session
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from backend.priority_queue import PRIORITY_RANK, PatientPriorityQueue, prioritize_patients
 from database import db
@@ -28,6 +29,7 @@ app = Flask(
     template_folder=str(FRONTEND_DIR / "templates"),
     static_folder=str(FRONTEND_DIR / "static"),
 )
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 app.secret_key = os.environ.get("TRIAGE_SECRET_KEY", "hospital-triage-academic-sim-secret-2026")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
@@ -107,6 +109,12 @@ def validate_vitals_payload(data: dict, require_identity: bool = True) -> tuple[
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/health")
+def health_check():
+    """Health check endpoint reporting service status and active database engine."""
+    return jsonify({"status": "ok", "service": "MediQueue AI", "database": db.get_db_engine_name()}), 200
 
 
 # ---------------------------------------------------------------------------

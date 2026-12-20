@@ -6,9 +6,10 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Generated SQLite DB & trained model artifacts (rebuilt automatically on Render & local startup)
+# Generated SQLite DB & trained model artifacts (rebuilt automatically on startup)
 database/*.db
 database/*.db-journal
+mediqueue_standalone_data/
 model/triage_model.joblib
 model/model_metrics.json
 model/synthetic_triage_dataset.csv

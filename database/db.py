@@ -1,13 +1,25 @@
 """
-SQLite Database Layer for Intelligent Hospital Emergency Patient Prioritization System.
-Manages administrators, patient records, status history logs, and demo data seeding.
+Dual-Mode Database Layer (Online PostgreSQL + Local SQLite)
+for Intelligent Hospital Emergency Patient Prioritization System.
+
+- Production / Online: Automatically uses PostgreSQL when DATABASE_URL is set.
+- Local Development: Automatically falls back to SQLite (database/hospital_triage.db).
 """
 
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 import json
+import os
 from pathlib import Path
 import sqlite3
 from werkzeug.security import check_password_hash, generate_password_hash
+
+try:
+    import psycopg2
+    from psycopg2.extras import RealDictCursor
+except ImportError:
+    psycopg2 = None
+    RealDictCursor = None
 
 DB_DIR = Path(__file__).resolve().parent
 DB_PATH = DB_DIR / "hospital_triage.db"
@@ -16,89 +28,143 @@ VALID_STATUSES = ("Waiting", "Under Treatment", "Attended")
 VALID_PRIORITIES = ("Critical", "High", "Moderate", "Low")
 
 
-def get_connection() -> sqlite3.Connection:
-    DB_DIR.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON;")
-    return conn
+def _get_database_url() -> str:
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://") :]
+    return url
+
+
+def is_postgres() -> bool:
+    return bool(_get_database_url())
+
+
+def get_db_engine_name() -> str:
+    return "PostgreSQL" if is_postgres() else "SQLite"
+
+
+def _adapt_sql(sql: str) -> str:
+    return sql.replace("?", "%s") if is_postgres() else sql
+
+
+@contextmanager
+def db_cursor():
+    """Yield an active DB cursor, committing on success and closing cleanly."""
+    if is_postgres():
+        if psycopg2 is None:
+            raise RuntimeError("psycopg2-binary is required when DATABASE_URL is set.")
+        conn = psycopg2.connect(_get_database_url())
+        try:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                yield cur
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+    else:
+        DB_DIR.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON;")
+        try:
+            cur = conn.cursor()
+            yield cur
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
 
 def init_db() -> None:
-    """Initialize SQLite schema and create default administrator accounts."""
-    with get_connection() as conn:
-        conn.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS admins (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                username TEXT UNIQUE NOT NULL,
-                password_hash TEXT NOT NULL,
-                full_name TEXT NOT NULL,
-                role TEXT NOT NULL DEFAULT 'Hospital Administrator',
-                created_at TEXT NOT NULL
-            );
+    """Initialize schema (PostgreSQL or SQLite) and seed default administrator accounts."""
+    pk_col = "SERIAL PRIMARY KEY" if is_postgres() else "INTEGER PRIMARY KEY AUTOINCREMENT"
 
-            CREATE TABLE IF NOT EXISTS patients (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                patient_id TEXT UNIQUE NOT NULL,
-                name TEXT NOT NULL,
-                age INTEGER NOT NULL,
-                gender TEXT NOT NULL,
-                symptoms TEXT NOT NULL,
-                temperature REAL NOT NULL,
-                heart_rate INTEGER NOT NULL,
-                spo2 REAL NOT NULL,
-                systolic_bp INTEGER NOT NULL,
-                diastolic_bp INTEGER NOT NULL,
-                blood_pressure TEXT NOT NULL,
-                respiratory_rate INTEGER NOT NULL,
-                predicted_priority TEXT NOT NULL,
-                confidence REAL NOT NULL,
-                probabilities_json TEXT NOT NULL,
-                classification_reason TEXT NOT NULL,
-                status TEXT NOT NULL DEFAULT 'Waiting',
-                arrival_time TEXT NOT NULL,
-                updated_at TEXT NOT NULL,
-                is_demo INTEGER NOT NULL DEFAULT 0
-            );
-
-            CREATE TABLE IF NOT EXISTS patient_history (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                patient_id TEXT NOT NULL,
-                previous_status TEXT,
-                new_status TEXT NOT NULL,
-                note TEXT,
-                changed_by TEXT NOT NULL,
-                changed_at TEXT NOT NULL,
-                FOREIGN KEY (patient_id) REFERENCES patients(patient_id) ON DELETE CASCADE
-            );
-            """
+    statements = [
+        f"""
+        CREATE TABLE IF NOT EXISTS admins (
+            id {pk_col},
+            username TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL,
+            full_name TEXT NOT NULL,
+            role TEXT NOT NULL DEFAULT 'Hospital Administrator',
+            created_at TEXT NOT NULL
         )
+        """,
+        f"""
+        CREATE TABLE IF NOT EXISTS patients (
+            id {pk_col},
+            patient_id TEXT UNIQUE NOT NULL,
+            name TEXT NOT NULL,
+            age INTEGER NOT NULL,
+            gender TEXT NOT NULL,
+            symptoms TEXT NOT NULL,
+            temperature DOUBLE PRECISION NOT NULL,
+            heart_rate INTEGER NOT NULL,
+            spo2 DOUBLE PRECISION NOT NULL,
+            systolic_bp INTEGER NOT NULL,
+            diastolic_bp INTEGER NOT NULL,
+            blood_pressure TEXT NOT NULL,
+            respiratory_rate INTEGER NOT NULL,
+            predicted_priority TEXT NOT NULL,
+            confidence DOUBLE PRECISION NOT NULL,
+            probabilities_json TEXT NOT NULL,
+            classification_reason TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'Waiting',
+            arrival_time TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            is_demo INTEGER NOT NULL DEFAULT 0
+        )
+        """,
+        f"""
+        CREATE TABLE IF NOT EXISTS patient_history (
+            id {pk_col},
+            patient_id TEXT NOT NULL,
+            previous_status TEXT,
+            new_status TEXT NOT NULL,
+            note TEXT,
+            changed_by TEXT NOT NULL,
+            changed_at TEXT NOT NULL,
+            FOREIGN KEY (patient_id) REFERENCES patients(patient_id) ON DELETE CASCADE
+        )
+        """,
+    ]
 
-        # Seed default admin users if table is empty
-        count = conn.execute("SELECT COUNT(*) FROM admins").fetchone()[0]
+    with db_cursor() as cur:
+        for stmt in statements:
+            cur.execute(stmt)
+
+        cur.execute("SELECT COUNT(*) AS cnt FROM admins")
+        row = cur.fetchone()
+        count = int(row["cnt"])
         if count == 0:
             now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             default_admins = [
                 ("admin", generate_password_hash("admin123"), "Dr. Ananya Sharma", "Chief Triage Administrator", now_str),
                 ("triage", generate_password_hash("hospital2026"), "Dr. Rohan Patel", "Emergency Duty Officer", now_str),
             ]
-            conn.executemany(
-                """
-                INSERT INTO admins (username, password_hash, full_name, role, created_at)
-                VALUES (?, ?, ?, ?, ?)
-                """,
+            cur.executemany(
+                _adapt_sql(
+                    """
+                    INSERT INTO admins (username, password_hash, full_name, role, created_at)
+                    VALUES (?, ?, ?, ?, ?)
+                    """
+                ),
                 default_admins,
             )
 
 
 def verify_admin(username: str, password: str) -> dict | None:
     """Authenticate an administrator account."""
-    with get_connection() as conn:
-        row = conn.execute(
-            "SELECT id, username, password_hash, full_name, role FROM admins WHERE username = ?",
+    with db_cursor() as cur:
+        cur.execute(
+            _adapt_sql("SELECT id, username, password_hash, full_name, role FROM admins WHERE username = ?"),
             (username.strip(),),
-        ).fetchone()
+        )
+        row = cur.fetchone()
         if row and check_password_hash(row["password_hash"], password):
             return {
                 "id": row["id"],
@@ -113,11 +179,12 @@ def generate_next_patient_id() -> str:
     """Generate the next sequential Patient ID (e.g., PAT-2026-0001)."""
     year = datetime.now().year
     prefix = f"PAT-{year}-"
-    with get_connection() as conn:
-        rows = conn.execute(
-            "SELECT patient_id FROM patients WHERE patient_id LIKE ?",
+    with db_cursor() as cur:
+        cur.execute(
+            _adapt_sql("SELECT patient_id FROM patients WHERE patient_id LIKE ?"),
             (f"{prefix}%",),
-        ).fetchall()
+        )
+        rows = cur.fetchall()
     max_num = 0
     for row in rows:
         pid = row["patient_id"]
@@ -130,7 +197,7 @@ def generate_next_patient_id() -> str:
     return f"{prefix}{max_num + 1:04d}"
 
 
-def _row_to_patient(row: sqlite3.Row) -> dict:
+def _row_to_patient(row) -> dict:
     item = dict(row)
     try:
         item["probabilities"] = json.loads(item.pop("probabilities_json", "{}"))
@@ -146,17 +213,19 @@ def create_patient(record: dict, changed_by: str = "admin") -> dict:
     updated_str = record.get("updated_at") or now_str
     status = record.get("status", "Waiting")
 
-    with get_connection() as conn:
-        conn.execute(
-            """
-            INSERT INTO patients (
-                patient_id, name, age, gender, symptoms,
-                temperature, heart_rate, spo2, systolic_bp, diastolic_bp, blood_pressure,
-                respiratory_rate, predicted_priority, confidence, probabilities_json,
-                classification_reason, status, arrival_time, updated_at, is_demo
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
+    with db_cursor() as cur:
+        cur.execute(
+            _adapt_sql(
+                """
+                INSERT INTO patients (
+                    patient_id, name, age, gender, symptoms,
+                    temperature, heart_rate, spo2, systolic_bp, diastolic_bp, blood_pressure,
+                    respiratory_rate, predicted_priority, confidence, probabilities_json,
+                    classification_reason, status, arrival_time, updated_at, is_demo
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """
+            ),
             (
                 record["patient_id"],
                 record["name"],
@@ -181,11 +250,13 @@ def create_patient(record: dict, changed_by: str = "admin") -> dict:
             ),
         )
 
-        conn.execute(
-            """
-            INSERT INTO patient_history (patient_id, previous_status, new_status, note, changed_by, changed_at)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
+        cur.execute(
+            _adapt_sql(
+                """
+                INSERT INTO patient_history (patient_id, previous_status, new_status, note, changed_by, changed_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """
+            ),
             (
                 record["patient_id"],
                 None,
@@ -196,37 +267,42 @@ def create_patient(record: dict, changed_by: str = "admin") -> dict:
             ),
         )
 
-        created = conn.execute(
-            "SELECT * FROM patients WHERE patient_id = ?", (record["patient_id"],)
-        ).fetchone()
+        cur.execute(
+            _adapt_sql("SELECT * FROM patients WHERE patient_id = ?"),
+            (record["patient_id"],),
+        )
+        created = cur.fetchone()
         return _row_to_patient(created)
 
 
 def get_all_patients() -> list[dict]:
-    """Fetch all patient records from SQLite."""
-    with get_connection() as conn:
-        rows = conn.execute("SELECT * FROM patients ORDER BY arrival_time ASC, id ASC").fetchall()
+    """Fetch all patient records from the active database."""
+    with db_cursor() as cur:
+        cur.execute("SELECT * FROM patients ORDER BY arrival_time ASC, id ASC")
+        rows = cur.fetchall()
     return [_row_to_patient(r) for r in rows]
 
 
 def get_patient_by_id(patient_id: str) -> dict | None:
     """Fetch a single patient record along with its status history log."""
-    with get_connection() as conn:
-        row = conn.execute(
-            "SELECT * FROM patients WHERE patient_id = ?", (patient_id,)
-        ).fetchone()
+    with db_cursor() as cur:
+        cur.execute(_adapt_sql("SELECT * FROM patients WHERE patient_id = ?"), (patient_id,))
+        row = cur.fetchone()
         if not row:
             return None
         patient = _row_to_patient(row)
-        history_rows = conn.execute(
-            """
-            SELECT id, previous_status, new_status, note, changed_by, changed_at
-            FROM patient_history
-            WHERE patient_id = ?
-            ORDER BY id DESC
-            """,
+        cur.execute(
+            _adapt_sql(
+                """
+                SELECT id, previous_status, new_status, note, changed_by, changed_at
+                FROM patient_history
+                WHERE patient_id = ?
+                ORDER BY id DESC
+                """
+            ),
             (patient_id,),
-        ).fetchall()
+        )
+        history_rows = cur.fetchall()
         patient["history"] = [dict(h) for h in history_rows]
         return patient
 
@@ -239,23 +315,24 @@ def update_patient_status(
         raise ValueError(f"Invalid status '{new_status}'. Must be one of {VALID_STATUSES}.")
 
     now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with get_connection() as conn:
-        existing = conn.execute(
-            "SELECT status FROM patients WHERE patient_id = ?", (patient_id,)
-        ).fetchone()
+    with db_cursor() as cur:
+        cur.execute(_adapt_sql("SELECT status FROM patients WHERE patient_id = ?"), (patient_id,))
+        existing = cur.fetchone()
         if not existing:
             return None
 
         prev_status = existing["status"]
-        conn.execute(
-            "UPDATE patients SET status = ?, updated_at = ? WHERE patient_id = ?",
+        cur.execute(
+            _adapt_sql("UPDATE patients SET status = ?, updated_at = ? WHERE patient_id = ?"),
             (new_status, now_str, patient_id),
         )
-        conn.execute(
-            """
-            INSERT INTO patient_history (patient_id, previous_status, new_status, note, changed_by, changed_at)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
+        cur.execute(
+            _adapt_sql(
+                """
+                INSERT INTO patient_history (patient_id, previous_status, new_status, note, changed_by, changed_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """
+            ),
             (
                 patient_id,
                 prev_status,
@@ -271,24 +348,25 @@ def update_patient_status(
 
 def delete_patient(patient_id: str) -> bool:
     """Delete a patient record by Patient ID."""
-    with get_connection() as conn:
-        cur = conn.execute("DELETE FROM patients WHERE patient_id = ?", (patient_id,))
+    with db_cursor() as cur:
+        cur.execute(_adapt_sql("DELETE FROM patients WHERE patient_id = ?"), (patient_id,))
         return cur.rowcount > 0
 
 
 def clear_demo_patients(clear_all: bool = False) -> int:
     """Delete demo patients (or all patients if clear_all=True). Returns deleted count."""
-    with get_connection() as conn:
+    with db_cursor() as cur:
         if clear_all:
-            cur = conn.execute("DELETE FROM patients")
+            cur.execute("DELETE FROM patients")
         else:
-            cur = conn.execute("DELETE FROM patients WHERE is_demo = 1")
+            cur.execute("DELETE FROM patients WHERE is_demo = 1")
         return cur.rowcount
 
 
 def count_patients() -> int:
-    with get_connection() as conn:
-        return int(conn.execute("SELECT COUNT(*) FROM patients").fetchone()[0])
+    with db_cursor() as cur:
+        cur.execute("SELECT COUNT(*) AS cnt FROM patients")
+        return int(cur.fetchone()["cnt"])
 
 
 def seed_demo_patients(predictor, force: bool = False) -> int:
