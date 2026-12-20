@@ -234,12 +234,155 @@
   }
 
   // ------------------------------------------------------------------------
+  // Smooth Motion Engine (itmonks-style Staggered Reveals, Counters, Stepper)
+  // ------------------------------------------------------------------------
+  let revealObserver = null;
+  let stepperTimer = null;
+
+  function initScrollRevealObserver() {
+    if (typeof IntersectionObserver === "undefined") return;
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    );
+  }
+
+  function triggerStaggeredReveals(rootEl) {
+    if (!rootEl) return;
+    const targets = rootEl.querySelectorAll(
+      ".kpi-card, .card, .vital-card, .login-tech-col, .login-visual-col, .login-form-col"
+    );
+    targets.forEach((el, idx) => {
+      el.classList.add("reveal-up");
+      el.classList.remove("is-visible");
+      el.style.setProperty("--reveal-delay", `${Math.min(idx, 7) * 65}ms`);
+    });
+
+    requestAnimationFrame(() => {
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96 || !revealObserver) {
+          el.classList.add("is-visible");
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    });
+  }
+
+  function animateCounter(el, targetVal) {
+    if (!el) return;
+    const end = Number(targetVal) || 0;
+    const start = Number(el.dataset.lastVal ?? 0);
+    el.dataset.lastVal = String(end);
+    if (start === end || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = end;
+      return;
+    }
+    const duration = 460;
+    const startTime = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(start + (end - start) * eased);
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function updateTelemetryTicker(summary) {
+    const html = `
+      <span>STATUS: <strong class="cobalt-tag">(LEAD OP)</strong></span>
+      <span class="ticker-sep">//</span>
+      <span>REGISTERED: ${summary.total_patients}</span>
+      <span class="ticker-sep">//</span>
+      <span>CRITICAL: ${summary.critical}</span>
+      <span class="ticker-sep">//</span>
+      <span>WAITING QUEUE: ${summary.waiting}</span>
+      <span class="ticker-sep">//</span>
+      <span>UNDER TREATMENT: ${summary.under_treatment}</span>
+      <span class="ticker-sep">//</span>
+      <span>ATTENDED: ${summary.attended}</span>
+      <span class="ticker-sep">//</span>
+      <span>ML: SCIKIT-LEARN RANDOM FOREST</span>
+      <span class="ticker-sep">//</span>
+      <span>MIN-HEAP PRIORITY + FIFO TIE-BREAK</span>
+      <span class="ticker-sep">//</span>
+    `;
+    const g1 = $("telemetry-ticker-g1");
+    const g2 = $("telemetry-ticker-g2");
+    if (g1) g1.innerHTML = html;
+    if (g2) g2.innerHTML = html;
+  }
+
+  function initLoginStepperAndParallax() {
+    const stepper = $("login-process-stepper");
+    if (stepper) {
+      const steps = Array.from(stepper.querySelectorAll(".tech-step"));
+      const setActive = (index) => {
+        steps.forEach((btn, i) => {
+          const active = i === index;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      };
+      steps.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          setActive(i);
+          if (stepperTimer) clearInterval(stepperTimer);
+        });
+      });
+      let current = 0;
+      stepperTimer = setInterval(() => {
+        if ($("login-view").classList.contains("hidden")) return;
+        current = (current + 1) % steps.length;
+        setActive(current);
+      }, 4800);
+    }
+
+    // Subtle damped mouse parallax on the sculptural heart stage
+    const stage = document.querySelector(".sculpt-stage");
+    const heart = document.querySelector(".sculpt-heart-img");
+    if (stage && heart && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stage.addEventListener("mousemove", (e) => {
+        const rect = stage.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
+        heart.style.animation = "none";
+        heart.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      stage.addEventListener("mouseleave", () => {
+        heart.style.transform = "";
+        heart.style.animation = "";
+      });
+    }
+  }
+
+  function initStickyNavScroll() {
+    const navBar = document.querySelector(".top-nav-bar");
+    if (!navBar) return;
+    const onScroll = () => {
+      navBar.classList.toggle("is-scrolled", window.scrollY > 18);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ------------------------------------------------------------------------
   // Authentication & View Switching
   // ------------------------------------------------------------------------
   function showLoginView() {
     state.admin = null;
     $("login-view").classList.remove("hidden");
     $("app-shell").classList.add("hidden");
+    triggerStaggeredReveals($("login-view"));
   }
 
   function showAppShell(admin) {
@@ -291,6 +434,7 @@
 
     $("topbar-title").textContent = PAGE_META[pageName].title;
     $("topbar-subtitle").textContent = PAGE_META[pageName].subtitle;
+    triggerStaggeredReveals($(`page-${pageName}`));
 
     if (pageName === "dashboard") {
       refreshDashboard();
@@ -313,15 +457,16 @@
       const data = await api("/api/dashboard");
       const s = data.summary;
 
-      $("kpi-total").textContent = s.total_patients;
-      $("kpi-critical").textContent = s.critical;
-      $("kpi-high").textContent = s.high;
-      $("kpi-moderate").textContent = s.moderate;
-      $("kpi-low").textContent = s.low;
-      $("kpi-waiting").textContent = s.waiting;
+      animateCounter($("kpi-total"), s.total_patients);
+      animateCounter($("kpi-critical"), s.critical);
+      animateCounter($("kpi-high"), s.high);
+      animateCounter($("kpi-moderate"), s.moderate);
+      animateCounter($("kpi-low"), s.low);
+      animateCounter($("kpi-waiting"), s.waiting);
       $("kpi-under-treatment-note").textContent = `${s.under_treatment} Under Treatment`;
-      $("kpi-attended").textContent = s.attended;
+      animateCounter($("kpi-attended"), s.attended);
       $("nav-waiting-badge").textContent = s.waiting;
+      updateTelemetryTicker(s);
 
       renderCriticalAlertBanner(data.critical_alerts || []);
       renderDashboardCharts(data.priority_distribution, data.status_by_priority);
@@ -1374,6 +1519,9 @@
   // Bootstrap
   // ------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
+    initScrollRevealObserver();
+    initLoginStepperAndParallax();
+    initStickyNavScroll();
     bindEvents();
     checkSession();
   });

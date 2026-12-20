@@ -364,11 +364,229 @@ select {
   line-height: 1.6;
 }
 
+/* ==========================================================================
+   ITMONKS-INSPIRED DAMPED EASE-OUT MOTION & MICRO-INTERACTIONS
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered Scroll & Page-Switch Fade-Up */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.58s var(--ease-out-expo), transform 0.62s var(--ease-out-expo), border-color 0.22s ease, background-color 0.22s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Signature Hairline Wipe Entrance */
+@keyframes ruleDraw {
+  from { transform: scaleX(0); opacity: 0.3; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.reg-rule {
+  transform-origin: left center;
+  animation: ruleDraw 0.75s var(--ease-out-expo) both;
+}
+
+/* Ambient Sculptural Heart Float & Counter-Drifting Wireframe */
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(0.6deg); }
+}
+@keyframes sliceDrift {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(-4px, 6px); }
+}
+.sculpt-heart-img {
+  animation: heartFloat 7s ease-in-out infinite;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.slice-wireframe {
+  animation: sliceDrift 9s ease-in-out infinite;
+}
+
+/* Interactive Vertical Process Stepper (itmonks process-tabs style) */
 .tech-diagram-stack {
   border-top: 1px solid var(--rule-soft);
-  padding-top: 14px;
+  padding-top: 12px;
   display: grid;
+  gap: 6px;
+}
+.tech-step {
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 2px solid var(--rule-soft);
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out-expo), border-color 0.25s var(--ease-out-expo), transform 0.25s var(--ease-out-expo);
+}
+.tech-step:hover {
+  background: rgba(198, 202, 207, 0.38);
+  border-left-color: var(--ink);
+  transform: translateX(3px);
+}
+.tech-step.is-active {
+  background: var(--surface-paper);
+  border-color: var(--rule-soft);
+  border-left: 3px solid var(--cobalt);
+  transform: translateX(0);
+}
+.tech-step-head {
+  display: flex;
+  align-items: baseline;
   gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tech-step.is-active .index-num {
+  color: var(--cobalt);
+}
+.tech-step-desc {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  margin-top: 0;
+  transition: max-height 0.42s var(--ease-out-expo), opacity 0.35s ease, margin-top 0.3s ease;
+}
+.tech-step.is-active .tech-step-desc {
+  max-height: 90px;
+  opacity: 1;
+  margin-top: 6px;
+}
+
+/* Sticky Top Navigation Scroll Transition */
+.top-nav-bar {
+  position: sticky;
+  top: 29px;
+  z-index: 55;
+  transition: background-color 0.28s var(--ease-out-expo), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.top-nav-bar.is-scrolled {
+  background: var(--surface-paper);
+  border-bottom-color: var(--ink);
+  box-shadow: 0 6px 20px rgba(15, 17, 20, 0.14);
+}
+
+/* Infinite Horizontal Telemetry Ticker (Pause on Hover) */
+.telemetry-ticker-wrap {
+  margin: 10px 26px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--surface);
+  padding: 5px 0;
+}
+.telemetry-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 34s linear infinite;
+}
+.telemetry-ticker-wrap:hover .telemetry-ticker-track {
+  animation-play-state: paused;
+}
+.telemetry-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.ticker-sep {
+  color: var(--rule-soft);
+}
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Crisp Border Illumination & Directional Micro-Interactions */
+.card {
+  transition: border-color 0.24s var(--ease-out-expo), background-color 0.24s ease;
+}
+.card:hover {
+  border-color: var(--cobalt);
+}
+
+.kpi-card {
+  position: relative;
+  transition: background-color 0.24s var(--ease-out-expo), transform 0.24s var(--ease-out-expo);
+}
+.kpi-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  background: var(--cobalt);
+  transition: width 0.34s var(--ease-out-expo);
+}
+.kpi-card:hover {
+  background: var(--input-bg);
+}
+.kpi-card:hover::after {
+  width: 100%;
+}
+
+.vital-card {
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+.vital-card:hover {
+  box-shadow: inset 0 2px 0 0 var(--cobalt);
+}
+
+.data-table tbody tr.clickable-row {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.data-table tbody tr.clickable-row:hover {
+  box-shadow: inset 3px 0 0 0 var(--cobalt);
+}
+
+.btn {
+  transition: background-color 0.2s var(--ease-out-expo), color 0.2s var(--ease-out-expo), border-color 0.2s var(--ease-out-expo), transform 0.2s var(--ease-out-expo);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Respect Reduced Motion Accessibility Preference */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reg-rule,
+  .sculpt-heart-img,
+  .slice-wireframe,
+  .telemetry-ticker-track {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .telemetry-ticker-wrap {
+    margin: 8px 16px 0;
+  }
 }
 .tech-slice-caption {
   display: flex;

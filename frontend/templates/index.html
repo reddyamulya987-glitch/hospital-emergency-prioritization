@@ -45,19 +45,28 @@
             </div>
           </div>
 
-          <div class="tech-diagram-stack" aria-hidden="true">
-            <div class="tech-slice-caption">
-              <span class="index-num">01</span>
-              <span>Simulated Vitals &amp; Symptom Encoding</span>
-            </div>
-            <div class="tech-slice-caption">
-              <span class="index-num">02</span>
-              <span>Scikit-learn Severity Classification</span>
-            </div>
-            <div class="tech-slice-caption">
-              <span class="index-num">03</span>
-              <span>Min-Heap Priority Queue (FIFO Tie-Break)</span>
-            </div>
+          <div class="tech-diagram-stack" id="login-process-stepper" role="tablist" aria-label="System Architecture Steps">
+            <button type="button" class="tech-step is-active" data-step="0" role="tab" aria-selected="true">
+              <div class="tech-step-head">
+                <span class="index-num">01</span>
+                <span class="tech-step-title">Simulated Vitals &amp; Symptom Encoding</span>
+              </div>
+              <div class="tech-step-desc">Validates Temp, HR, SpO2, BP, RR and encodes presenting symptoms into numeric urgency features.</div>
+            </button>
+            <button type="button" class="tech-step" data-step="1" role="tab" aria-selected="false">
+              <div class="tech-step-head">
+                <span class="index-num">02</span>
+                <span class="tech-step-title">Scikit-learn Severity Classification</span>
+              </div>
+              <div class="tech-step-desc">Random Forest predicts Critical, High, Moderate, or Low severity with calibrated class probabilities.</div>
+            </button>
+            <button type="button" class="tech-step" data-step="2" role="tab" aria-selected="false">
+              <div class="tech-step-head">
+                <span class="index-num">03</span>
+                <span class="tech-step-title">Min-Heap Priority Queue (FIFO Tie-Break)</span>
+              </div>
+              <div class="tech-step-desc">Binary heap places highest-urgency patients first and resolves equal-priority ties by arrival time.</div>
+            </button>
           </div>
 
           <div class="login-disclaimer">
@@ -229,6 +238,36 @@
         </header>
 
         <div class="workspace-rule-wrap"><div class="reg-rule" aria-hidden="true"></div></div>
+
+        <!-- Minimal Infinite Monospace Telemetry Marquee (Pause on Hover) -->
+        <div class="telemetry-ticker-wrap" aria-label="Live triage telemetry">
+          <div class="telemetry-ticker-track" id="telemetry-ticker-track">
+            <div class="telemetry-ticker-group" id="telemetry-ticker-g1">
+              <span>STATUS: <strong class="cobalt-tag">(LEAD OP)</strong></span>
+              <span class="ticker-sep">//</span>
+              <span>MODEL: RANDOM FOREST (SCIKIT-LEARN)</span>
+              <span class="ticker-sep">//</span>
+              <span>QUEUE: MIN-HEAP PRIORITY + FIFO ARRIVAL TIE-BREAK</span>
+              <span class="ticker-sep">//</span>
+              <span>STORAGE: SQLITE LOCAL ENGINE</span>
+              <span class="ticker-sep">//</span>
+              <span>SIMULATION PROTOTYPE ONLY</span>
+              <span class="ticker-sep">//</span>
+            </div>
+            <div class="telemetry-ticker-group" id="telemetry-ticker-g2" aria-hidden="true">
+              <span>STATUS: <strong class="cobalt-tag">(LEAD OP)</strong></span>
+              <span class="ticker-sep">//</span>
+              <span>MODEL: RANDOM FOREST (SCIKIT-LEARN)</span>
+              <span class="ticker-sep">//</span>
+              <span>QUEUE: MIN-HEAP PRIORITY + FIFO ARRIVAL TIE-BREAK</span>
+              <span class="ticker-sep">//</span>
+              <span>STORAGE: SQLITE LOCAL ENGINE</span>
+              <span class="ticker-sep">//</span>
+              <span>SIMULATION PROTOTYPE ONLY</span>
+              <span class="ticker-sep">//</span>
+            </div>
+          </div>
+        </div>
 
         <!-- Dynamic Critical Patient Emergency Alert Banner -->
         <div id="critical-alert-banner" class="critical-alert-banner hidden" role="alert">
