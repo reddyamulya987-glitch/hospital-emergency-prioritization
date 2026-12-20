@@ -159,82 +159,56 @@
     </div>
 
     <div class="shell-body">
-      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
-
-      <!-- Minimal Architectural Sidebar -->
-      <aside id="sidebar" class="sidebar">
-        <div class="sidebar-header">
-          <div class="brand-mark">
-            <span class="meta-label">PROGRAM</span>
-            <div class="brand-name">MEDIQUEUE.AI</div>
-            <div class="brand-sub">Status: <span class="cobalt-tag">(Lead Op)</span></div>
+      <!-- Full-Width Workspace (No Sidebar) -->
+      <div class="main-wrapper">
+        <!-- Minimal Horizontal Top Navigation Strip -->
+        <nav class="top-nav-bar" aria-label="Main Navigation">
+          <div class="top-nav-brand">
+            <span class="brand-name">MEDIQUEUE.AI</span>
+            <span class="brand-sub">Status: <span class="cobalt-tag">(Lead Op)</span></span>
           </div>
-          <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close navigation">&times;</button>
-        </div>
 
-        <nav class="sidebar-nav" aria-label="Main Navigation">
-          <div class="nav-section-label">MODULES</div>
-          <button type="button" class="nav-item active" data-page="dashboard">
-            <span class="nav-idx">01</span>
-            <span>Dashboard</span>
-          </button>
+          <div class="top-nav">
+            <button type="button" class="nav-item active" data-page="dashboard">
+              <span class="nav-idx">01</span>
+              <span>Dashboard</span>
+            </button>
+            <button type="button" class="nav-item" data-page="register">
+              <span class="nav-idx">02</span>
+              <span>Register</span>
+            </button>
+            <button type="button" class="nav-item" data-page="queue">
+              <span class="nav-idx">03</span>
+              <span>Priority Queue</span>
+              <span id="nav-waiting-badge" class="nav-badge">0</span>
+            </button>
+            <button type="button" class="nav-item" data-page="details">
+              <span class="nav-idx">04</span>
+              <span>Details</span>
+            </button>
+            <button type="button" class="nav-item" data-page="ml">
+              <span class="nav-idx">05</span>
+              <span>ML Model</span>
+            </button>
+          </div>
 
-          <button type="button" class="nav-item" data-page="register">
-            <span class="nav-idx">02</span>
-            <span>Register Patient</span>
-          </button>
-
-          <button type="button" class="nav-item" data-page="queue">
-            <span class="nav-idx">03</span>
-            <span>Priority Queue</span>
-            <span id="nav-waiting-badge" class="nav-badge">0</span>
-          </button>
-
-          <button type="button" class="nav-item" data-page="details">
-            <span class="nav-idx">04</span>
-            <span>Patient Details</span>
-          </button>
-
-          <button type="button" class="nav-item" data-page="ml">
-            <span class="nav-idx">05</span>
-            <span>ML Prediction</span>
-          </button>
-
-          <div class="nav-section-label">DATA UTILITIES</div>
-          <button type="button" id="sidebar-export-csv" class="nav-item nav-action">
-            <span class="nav-idx">&darr;</span>
-            <span>Export CSV</span>
-          </button>
-
-          <button type="button" id="sidebar-seed-demo" class="nav-item nav-action">
-            <span class="nav-idx">+</span>
-            <span>Load Demo Data</span>
-          </button>
-
-          <button type="button" id="sidebar-clear-demo" class="nav-item nav-action nav-danger">
-            <span class="nav-idx">&times;</span>
-            <span>Clear Demo Data</span>
-          </button>
+          <div class="top-nav-utilities">
+            <button type="button" id="sidebar-export-csv" class="util-btn" title="Export CSV">CSV &darr;</button>
+            <button type="button" id="sidebar-seed-demo" class="util-btn" title="Load Demo Data">+ Demo</button>
+            <button type="button" id="sidebar-clear-demo" class="util-btn util-danger" title="Clear Demo Data">Clear</button>
+            <span class="util-sep" aria-hidden="true">|</span>
+            <div class="admin-inline" title="Signed-in Administrator">
+              <span id="admin-avatar" class="admin-avatar">AS</span>
+              <span id="admin-name" class="admin-name">Admin</span>
+              <span id="admin-role" class="hidden">Emergency Triage</span>
+            </div>
+            <button type="button" id="logout-btn" class="util-btn">Sign Out</button>
+          </div>
         </nav>
 
-        <div class="sidebar-footer">
-          <div class="admin-profile">
-            <div id="admin-avatar" class="admin-avatar">AS</div>
-            <div class="admin-meta">
-              <div id="admin-name" class="admin-name">Administrator</div>
-              <div id="admin-role" class="admin-role">Emergency Triage</div>
-            </div>
-          </div>
-          <button type="button" id="logout-btn" class="btn btn-outline btn-sm btn-block">SIGN OUT</button>
-        </div>
-      </aside>
-
-      <!-- Main Workspace -->
-      <div class="main-wrapper">
-        <!-- Minimal Editorial Topbar -->
+        <!-- Minimal Editorial Page Header -->
         <header class="topbar">
           <div class="topbar-left">
-            <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">&#9776;</button>
             <div>
               <h1 id="topbar-title" class="topbar-title">EMERGENCY TRIAGE DASHBOARD</h1>
               <p id="topbar-subtitle" class="topbar-subtitle">Real-time simulated severity analytics &amp; priority queue monitoring</p>

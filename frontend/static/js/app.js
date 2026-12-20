@@ -285,16 +285,12 @@
     document.querySelectorAll(".page-section").forEach((sec) => {
       sec.classList.toggle("active", sec.id === `page-${pageName}`);
     });
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach((btn) => {
+    document.querySelectorAll(".top-nav .nav-item[data-page]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.page === pageName);
     });
 
     $("topbar-title").textContent = PAGE_META[pageName].title;
     $("topbar-subtitle").textContent = PAGE_META[pageName].subtitle;
-
-    // Close mobile sidebar if open
-    $("sidebar").classList.remove("open");
-    $("sidebar-backdrop").classList.add("hidden");
 
     if (pageName === "dashboard") {
       refreshDashboard();
@@ -358,7 +354,7 @@
     if (typeof Chart === "undefined") return;
 
     const labels = ["Critical", "High", "Moderate", "Low"];
-    const colors = ["#c81e1e", "#c24e0c", "#946c04", "#166534"];
+    const colors = ["#a81515", "#9e3d06", "#735302", "#12542b"];
     const counts = labels.map((l) => priorityDist?.[l] || 0);
     const monoFont = { family: "'IBM Plex Mono', Consolas, monospace", size: 11 };
 
@@ -373,7 +369,7 @@
           {
             data: counts,
             backgroundColor: colors,
-            borderColor: "#eceeef",
+            borderColor: "#c6cacf",
             borderWidth: 2,
             hoverOffset: 4,
           },
@@ -386,7 +382,7 @@
         plugins: {
           legend: {
             position: "bottom",
-            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#141517", font: monoFont },
+            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#0f1114", font: monoFont },
           },
         },
       },
@@ -403,19 +399,19 @@
           {
             label: "Waiting",
             data: labels.map((l) => statusByPriority?.[l]?.Waiting || 0),
-            backgroundColor: "#1e3af5",
+            backgroundColor: "#1530d6",
             borderRadius: 0,
           },
           {
             label: "Under Treatment",
             data: labels.map((l) => statusByPriority?.[l]?.["Under Treatment"] || 0),
-            backgroundColor: "#c24e0c",
+            backgroundColor: "#9e3d06",
             borderRadius: 0,
           },
           {
             label: "Attended",
             data: labels.map((l) => statusByPriority?.[l]?.Attended || 0),
-            backgroundColor: "#141517",
+            backgroundColor: "#0f1114",
             borderRadius: 0,
           },
         ],
@@ -424,13 +420,13 @@
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          x: { stacked: true, grid: { display: false }, ticks: { color: "#141517", font: monoFont } },
-          y: { stacked: true, beginAtZero: true, grid: { color: "#c9cdd1" }, ticks: { precision: 0, color: "#555a60", font: monoFont } },
+          x: { stacked: true, grid: { display: false }, ticks: { color: "#0f1114", font: monoFont } },
+          y: { stacked: true, beginAtZero: true, grid: { color: "#9da2a8" }, ticks: { precision: 0, color: "#22262b", font: monoFont } },
         },
         plugins: {
           legend: {
             position: "bottom",
-            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#141517", font: monoFont },
+            labels: { padding: 14, boxWidth: 10, boxHeight: 10, color: "#0f1114", font: monoFont },
           },
         },
       },
@@ -1233,23 +1229,10 @@
       showToast("Signed out successfully.", "info");
     });
 
-    // Sidebar navigation
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach((btn) => {
+    // Top horizontal navigation
+    document.querySelectorAll(".top-nav .nav-item[data-page]").forEach((btn) => {
       btn.addEventListener("click", () => navigateTo(btn.dataset.page));
     });
-
-    // Mobile Sidebar drawer
-    const openDrawer = () => {
-      $("sidebar").classList.add("open");
-      $("sidebar-backdrop").classList.remove("hidden");
-    };
-    const closeDrawer = () => {
-      $("sidebar").classList.remove("open");
-      $("sidebar-backdrop").classList.add("hidden");
-    };
-    $("mobile-menu-btn").addEventListener("click", openDrawer);
-    $("sidebar-close-btn").addEventListener("click", closeDrawer);
-    $("sidebar-backdrop").addEventListener("click", closeDrawer);
 
     // Topbar actions
     $("topbar-register-btn").addEventListener("click", () => navigateTo("register"));

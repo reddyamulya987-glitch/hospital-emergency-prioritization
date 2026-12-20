@@ -138,29 +138,6 @@ python -m model.train_model
 python app.py
 ```
 
-### Option C: Deploy Free Online on Render.com (Get a Public Shareable Link)
-
-This repository is pre-configured for **Render.com** with `render.yaml`, `Procfile`, `gunicorn`, and `/health` check:
-
-1. Create a free public repository on [GitHub](https://github.com/new) (e.g., `hospital-emergency-prioritization`).
-2. Push this project folder from PowerShell:
-   ```powershell
-   cd D:\HospitalEmergencyPrioritization
-   git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO_NAME>.git
-   git push -u origin main
-   ```
-3. Go to [Render.com](https://render.com) and sign in with GitHub.
-4. Click **New + → Blueprint** (uses `render.yaml` automatically) **OR** **New + → Web Service**:
-   - **Repository:** Select your GitHub repository
-   - **Runtime:** Python 3
-   - **Build Command:** `pip install -r requirements.txt && python -m model.train_model`
-   - **Start Command:** `gunicorn app:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT`
-   - **Instance Type:** Free
-5. Click **Create Web Service** and wait 2–4 minutes for the build to finish.
-6. Share your live public URL (`https://<your-service-name>.onrender.com`) with anyone!
-
-> *Note on Render Free Tier:* The service sleeps after 15 minutes of inactivity and wakes up automatically (~30–50 seconds on the first visit). Demo patients are automatically re-seeded if the container restarts.
-
 ---
 
 ## 6. Presentation Demo Walkthrough
